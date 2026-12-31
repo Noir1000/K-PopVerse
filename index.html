@@ -403,40 +403,48 @@
     </div>
   </div>
 
-  <!-- Official lyrics search overlay -->
+  <!-- Auto Lirik / Teleprompter Overlay -->
   <div class="lyrics-overlay" id="lyricsOverlay" aria-hidden="true">
     <div class="lyrics-shell">
       <div class="lyrics-input-panel" id="lyricsInputPanel">
         <form class="lyrics-search-form" id="lyricsSearchForm">
-          <input id="lyricsQueryInput" type="search" placeholder="Ketik: Artis - Judul Lagu..." autocomplete="off">
-          <button class="btn" type="submit">CARI LIRIK</button>
+          <input id="lyricsQueryInput" type="search" placeholder="Tempel link Spotify atau ketik: Artis - Judul..." autocomplete="off">
+          <button class="btn" type="submit">CARI</button>
         </form>
         <select id="lyricsQuickSelect" class="lyrics-quick-select" aria-label="Pilih dari lagu atau album grup">
           <option value="">Pilih dari lagu populer / album grup...</option>
         </select>
-        <div class="lyrics-status" id="lyricsStatus" aria-live="polite">Cari halaman lirik resmi di Musixmatch, atau pilih lagu dari daftar grup.</div>
+        <div class="lyrics-status" id="lyricsStatus" aria-live="polite">Tempel link lagu Spotify atau pilih dari daftar grup di atas.</div>
       </div>
 
       <div class="lyrics-scroll-area" id="lyricsScrollArea">
         <div class="lyrics-header">
           <img id="lyricsCoverImg" class="lyrics-cover" src="./assets/images/groups/newjeans.jpg" alt="Album cover">
           <div class="lyrics-meta">
-            <h2 id="lyricsSongTitle">CARI LIRIK RESMI</h2>
-            <p id="lyricsArtistName">MUSIXMATCH</p>
+            <h2 id="lyricsSongTitle">AUTO LIRIK</h2>
+            <p id="lyricsArtistName">TEMPEL LINK SPOTIFY ATAU PILIH GRUP</p>
           </div>
           <button class="lyrics-search-toggle" id="lyricsToggleSearchBtn" type="button" title="Ubah lagu">Cari Lagu</button>
         </div>
         <div class="lyrics-lines" id="lyricsLines">
-          <p class="lyrics-empty">Ketik artis dan judul lagu, lalu gunakan tautan pencarian Musixmatch. Lirik ditampilkan di sumber resminya.</p>
+          <p class="lyrics-empty">Tempel link lagu Spotify atau pilih dari daftar grup/album di atas untuk menampilkan lirik otomatis.</p>
         </div>
       </div>
 
+      <div class="lyrics-player-wrap" id="lyricsPlayerWrap" hidden>
+        <iframe id="lyricsSpotifyFrame" title="Lyrics mini Spotify player" src="" width="100%" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+
       <div class="lyrics-bottom">
+        <div class="lyrics-progress-track">
+          <div class="lyrics-progress-fill" id="lyricsProgressFill"></div>
+        </div>
         <div class="lyrics-controls">
           <button class="lyrics-circle-btn" id="lyricsCloseBtn" type="button" aria-label="Tutup lirik">×</button>
-          <div class="lyrics-action-links">
-            <a class="lyrics-action-link" id="lyricsProviderLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Buka pencarian Musixmatch ↗</a>
-            <a class="lyrics-action-link" id="lyricsSpotifyLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Buka Spotify ↗</a>
+          <div class="lyrics-play-pill">
+            <button id="lyricsPlayBtn" type="button" aria-label="Mulai auto lirik">▶</button>
+            <span class="lyrics-pill-divider"></span>
+            <button id="lyricsSpeedBtn" type="button" aria-label="Kecepatan scroll">1x</button>
           </div>
         </div>
       </div>
