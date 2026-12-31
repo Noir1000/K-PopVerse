@@ -17,7 +17,8 @@ window.KPOPVERSE_GROUPS = [
     credit: 'Foto pilihan pemilik arsip',
     owned: true,
     headline: 'Fearless in music and performance.',
-    description: 'Ruang pribadi untuk menelusuri rilisan, perjalanan member, dan momen yang menjadikan LE SSERAFIM bagian utama dalam koleksi ini.'
+    description: 'Ruang pribadi untuk menelusuri rilisan, perjalanan member, dan momen yang menjadikan LE SSERAFIM bagian utama dalam koleksi ini.',
+    topTrack: { title: 'ANTIFRAGILE', streams: '774M+ streams', url: 'https://open.spotify.com/track/0bMoNdAnxNR0OuQbGDovrr' }
   },
   {
     id: 'illit',
@@ -33,7 +34,8 @@ window.KPOPVERSE_GROUPS = [
     credit: 'Foto pilihan pemilik arsip',
     owned: false,
     headline: 'Dreamy melodies, bright identity.',
-    description: 'Arsip musik, profil member, dan rilisan pilihan ILLIT yang melengkapi kurasi generasi kelima dalam KPOPVERSE ARCHIVE.'
+    description: 'Arsip musik, profil member, dan rilisan pilihan ILLIT yang melengkapi kurasi generasi kelima dalam KPOPVERSE ARCHIVE.',
+    topTrack: { title: 'Magnetic', streams: 'Popular #1', url: 'https://open.spotify.com/track/1aKvZDoLGkNMxoRYgkckZG' }
   },
   {
     id: 'newjeans',
@@ -49,7 +51,8 @@ window.KPOPVERSE_GROUPS = [
     credit: 'Foto pilihan pemilik arsip',
     owned: false,
     headline: 'Timeless pop and nostalgic sound.',
-    description: 'Kumpulan catatan era, album, dan status member terbaru NewJeans berdasarkan pengumuman resmi agensi hingga Desember 2026.'
+    description: 'Kumpulan catatan era, album, dan status member terbaru NewJeans berdasarkan pengumuman resmi agensi hingga Desember 2026.',
+    topTrack: { title: 'OMG', streams: '1.0B+ streams', url: 'https://open.spotify.com/track/65FftemJ1DbbZ45DUfHJXE' }
   },
   {
     id: 'babymonster',
@@ -65,7 +68,8 @@ window.KPOPVERSE_GROUPS = [
     credit: 'Foto pilihan pemilik arsip',
     owned: false,
     headline: 'Bold vocals, unstoppable stage energy.',
-    description: 'Profil tujuh member asli BABYMONSTER beserta rilisan resmi dan pembaruan status keanggotaan yang terverifikasi.'
+    description: 'Profil tujuh member asli BABYMONSTER beserta rilisan resmi dan pembaruan status keanggotaan yang terverifikasi.',
+    topTrack: { title: 'SHEESH', streams: '445M+ streams', url: 'https://open.spotify.com/track/1njlnn8ZKHI77Pe9szIONR' }
   },
   {
     id: 'aespa',
@@ -81,7 +85,8 @@ window.KPOPVERSE_GROUPS = [
     credit: 'Foto pilihan pemilik arsip',
     owned: false,
     headline: 'Futuristic visuals and sharp hooks.',
-    description: 'Dokumentasi visual, album, dan empat member aespa dalam balutan warna aksen teal yang kontras dengan estetika gelap arsip.'
+    description: 'Dokumentasi visual, album, dan empat member aespa dalam balutan warna aksen teal yang kontras dengan estetika gelap arsip.',
+    topTrack: { title: 'Drama', streams: '529M+ streams', url: 'https://open.spotify.com/track/5XWlyfo0kZ8LF7VSyfS4Ew' }
   },
   {
     id: 'twice',
@@ -97,7 +102,8 @@ window.KPOPVERSE_GROUPS = [
     credit: 'Foto pilihan pemilik arsip',
     owned: false,
     headline: 'A decade of iconic pop stages.',
-    description: 'Bagian penghormatan untuk kesembilan member TWICE, album pilihan, dan era ikonik sepanjang perjalanan karier mereka.'
+    description: 'Bagian penghormatan untuk kesembilan member TWICE, album pilihan, dan era ikonik sepanjang perjalanan karier mereka.',
+    topTrack: { title: 'What is Love?', streams: 'Popular #1', url: 'https://open.spotify.com/track/3zhbXKFjUDw40pTYyCgt1Y' }
   }  ,
   {
     id: 'ive',
@@ -113,7 +119,8 @@ window.KPOPVERSE_GROUPS = [
     credit: 'Wikimedia Commons (CC BY-SA)',
     owned: false,
     headline: 'Confidence, elegance, and star power.',
-    description: 'Profil enam member IVE beserta rilisan album resmi dan koleksi pilihan dalam KPOPVERSE ARCHIVE.'
+    description: 'Profil enam member IVE beserta rilisan album resmi dan koleksi pilihan dalam KPOPVERSE ARCHIVE.',
+    topTrack: { title: 'LOVE DIVE', streams: '516M+ streams', url: 'https://open.spotify.com/track/0Q5VnK2DYzRyfqQRJuUtvi' }
   },
   {
     id: 'itzy',
@@ -129,7 +136,8 @@ window.KPOPVERSE_GROUPS = [
     credit: 'Wikimedia Commons (CC BY-SA)',
     owned: false,
     headline: 'All in us — bold energy on every stage.',
-    description: 'Dokumentasi lima member ITZY beserta diskografi ikonik dan arsip koleksi pribadi.'
+    description: 'Dokumentasi lima member ITZY beserta diskografi ikonik dan arsip koleksi pribadi.',
+    topTrack: { title: 'WANNABE', streams: '463M+ streams', url: 'https://open.spotify.com/track/4pspYVQGFHLPEFgQPD1J7e' }
   }
 ];
 

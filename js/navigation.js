@@ -14,6 +14,7 @@ window.KPOPVERSE_NAV = (function () {
     const lobby = document.getElementById('lobby');
     const groupPage = document.getElementById('groupPage');
     if (groupPage) groupPage.classList.remove('show');
+    if (window.KPOPVERSE_SPOTIFY && window.KPOPVERSE_SPOTIFY.clearGroupTrack) window.KPOPVERSE_SPOTIFY.clearGroupTrack();
     if (lobby) lobby.classList.add('show');
     if (pushHash !== false && location.hash !== '#lobby') {
       history.replaceState(null, '', '#lobby');
@@ -50,6 +51,7 @@ window.KPOPVERSE_NAV = (function () {
 
     // Render seluruh foto member terverifikasi melalui satu jalur tunggal
     window.KPOPVERSE_MEMBERS_UI.renderMemberGrid(g);
+    if (window.KPOPVERSE_SPOTIFY && window.KPOPVERSE_SPOTIFY.loadGroupTrack) window.KPOPVERSE_SPOTIFY.loadGroupTrack(g);
 
     if (pushHash !== false && location.hash !== `#group/${g.id}`) {
       location.hash = `group/${g.id}`;

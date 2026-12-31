@@ -2193,3 +2193,89 @@ img {
   line-height: 1.72;
   color: #dbd5e4;
 }
+
+/* Full Spotify Action & Group Top Track Card */
+.spotify-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.spotify-full-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 166, 255, 0.45);
+  background: rgba(212, 166, 255, 0.12);
+  color: #f8f5fb;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.spotify-full-btn:hover {
+  background: rgba(212, 166, 255, 0.24);
+  border-color: #d4a6ff;
+  transform: translateY(-1px);
+}
+
+.group-track-card {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, rgba(212, 166, 255, 0.08), rgba(17, 17, 25, 0.96));
+}
+
+.group-track-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.group-track-head h3 {
+  margin: 4px 0 4px;
+  font-size: clamp(18px, 3.2vw, 24px);
+  letter-spacing: -0.03em;
+  color: #f8f5fb;
+}
+
+.group-track-head small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.group-track-card iframe {
+  border: 0;
+  border-radius: 12px;
+  display: block;
+}
+
+.group-track-note {
+  display: block;
+  margin-top: 10px;
+  color: var(--subtle);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .group-track-card {
+    padding: 16px;
+  }
+  .group-track-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .spotify-actions {
+    justify-content: flex-start;
+  }
+}
