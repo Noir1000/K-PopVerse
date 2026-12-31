@@ -1,8 +1,11 @@
 /**
  * KPOPVERSE ARCHIVE — Auto Lirik / Teleprompter Overlay
- * Mendukung paste link Spotify (oEmbed metadata) maupun pemilihan langsung
- * lagu terpopuler & album dari 8 grup di arsip. Lirik diambil otomatis
- * dari API publik lrclib.net (tanpa API key).
+ * Fitur:
+ * - Paste link Spotify (oEmbed metadata) atau pilih lagu/album dari 8 grup.
+ * - Ambil lirik otomatis dari lrclib.net (tanpa API key).
+ * - Baris berbahasa Korea (Hangul) otomatis diromanisasi ke abjad Latin
+ *   sebagai teks utama, dengan teks Hangul asli ditampilkan di dalam tanda kurung.
+ * - Mini pemutar Spotify terintegrasi di dalam layar lirik.
  */
 window.KPOPVERSE_LYRICS = (function () {
   const SPEEDS = [0.75, 1, 1.25, 1.5];
@@ -15,6 +18,30 @@ window.KPOPVERSE_LYRICS = (function () {
   let lines = []; // [{ time: number|null, text: string }]
   let hasTimestamps = false;
   let activeLineIdx = -1;
+  let currentSpotifyUrl = '';
+
+  // Revised Romanization of Korean (Unicode Hangul syllable decomposition)
+  const INITIALS = ['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+  const MEDIALS  = ['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+  const FINALS   = ['','k','k','k','n','n','n','t','l','k','m','l','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'];
+  const HANGUL_RX = /[\uAC00-\uD7A3]/;
+
+  function romanizeHangul(text) {
+    let out = '';
+    for (let i = 0; i < text.length; i++) {
+      const code = text.charCodeAt(i);
+      if (code >= 0xAC00 && code <= 0xD7A3) {
+        const sIndex = code - 0xAC00;
+        const lIndex = Math.floor(sIndex / 588);
+        const vIndex = Math.floor((sIndex % 588) / 28);
+        const tIndex = sIndex % 28;
+        out += INITIALS[lIndex] + MEDIALS[vIndex] + FINALS[tIndex];
+      } else {
+        out += text[i];
+      }
+    }
+    return out.replace(/\s{2,}/g, ' ').trim();
+  }
 
   function escapeHtml(v) {
     return String(v || '').replace(/[&<>"']/g, (c) => ({
@@ -24,6 +51,47 @@ window.KPOPVERSE_LYRICS = (function () {
 
   function isSpotifyUrl(str) {
     return /^https?:\/\/(open|play)\.spotify\.com\//i.test(String(str || '').trim());
+  }
+
+  function buildSpotifyEmbed(url, autoplay) {
+    if (window.KPOPVERSE_SPOTIFY && window.KPOPVERSE_SPOTIFY.parseSpotify) {
+      return window.KPOPVERSE_SPOTIFY.parseSpotify(url, autoplay);
+    }
+    try {
+      const u = new URL(String(url || '').trim());
+      if (u.hostname !== 'open.spotify.com' && u.hostname !== 'play.spotify.com') return null;
+      const parts = u.pathname.split('/').filter(Boolean);
+      if (parts[0] === 'intl-id' || parts[0] === 'intl-en') parts.shift();
+      const type = parts[0];
+      const id = parts[1];
+      if (!['track', 'album', 'playlist', 'episode'].includes(type)) return null;
+      if (!id || !/^[A-Za-z0-9]+$/.test(id)) return null;
+      return `https://open.spotify.com/embed/${type}/${id}?utm_source=generator&theme=0${autoplay ? '&autoplay=1' : ''}`;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function setMiniPlayer(spotifyUrl, autoplay) {
+    const wrap = document.getElementById('lyricsPlayerWrap');
+    const frame = document.getElementById('lyricsSpotifyFrame');
+    if (!wrap || !frame) return;
+    currentSpotifyUrl = spotifyUrl || '';
+    const embed = currentSpotifyUrl ? buildSpotifyEmbed(currentSpotifyUrl, autoplay) : null;
+    if (!embed) {
+      frame.src = '';
+      wrap.hidden = true;
+      return;
+    }
+    frame.src = embed;
+    wrap.hidden = false;
+  }
+
+  function clearMiniPlayer() {
+    const wrap = document.getElementById('lyricsPlayerWrap');
+    const frame = document.getElementById('lyricsSpotifyFrame');
+    if (frame) frame.src = '';
+    if (wrap) wrap.hidden = true;
   }
 
   function parseLrc(lrcText) {
@@ -68,15 +136,23 @@ window.KPOPVERSE_LYRICS = (function () {
     }
   }
 
+  function formatLineHtml(rawText) {
+    if (HANGUL_RX.test(rawText)) {
+      const rom = romanizeHangul(rawText);
+      return `<span class="lyrics-rom">${escapeHtml(rom)}</span><span class="lyrics-ko">(${escapeHtml(rawText)})</span>`;
+    }
+    return `<span class="lyrics-rom">${escapeHtml(rawText)}</span>`;
+  }
+
   function renderLines() {
     const stage = document.getElementById('lyricsLines');
     if (!stage) return;
     if (!lines.length) {
-      stage.innerHTML = '<p class="lyrics-empty">Tempel link lagu Spotify atau pilih dari daftar grup/album di atas untuk menampilkan lirik otomatis.</p>';
+      stage.innerHTML = '<p class="lyrics-empty">Tempel link lagu Spotify atau pilih dari daftar grup/album di atas untuk menampilkan lirik otomatis (abjad Latin + Korea dalam tanda kurung).</p>';
       return;
     }
     stage.innerHTML = lines.map((line, i) => `
-      <p class="lyrics-line ${i === activeLineIdx ? 'active' : ''}" data-idx="${i}">${escapeHtml(line.text)}</p>
+      <p class="lyrics-line ${i === activeLineIdx ? 'active' : ''}" data-idx="${i}">${formatLineHtml(line.text)}</p>
     `).join('');
     stage.querySelectorAll('.lyrics-line').forEach((p) => {
       p.addEventListener('click', () => {
@@ -172,6 +248,13 @@ window.KPOPVERSE_LYRICS = (function () {
     isPlaying = true;
     lastTs = 0;
     updatePlayBtn();
+    // Ensure mini Spotify player loads/re-triggers autoplay when pressing play
+    if (currentSpotifyUrl) {
+      const frame = document.getElementById('lyricsSpotifyFrame');
+      if (frame && !frame.src) {
+        setMiniPlayer(currentSpotifyUrl, true);
+      }
+    }
     rafId = requestAnimationFrame(tick);
   }
 
@@ -207,7 +290,6 @@ window.KPOPVERSE_LYRICS = (function () {
       const resp = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(url)}`);
       if (!resp.ok) return null;
       const data = await resp.json();
-      // Spotify oEmbed title usually looks like "Ditto - song and lyrics by NewJeans | Spotify" or "Ditto"
       const rawTitle = String(data.title || '').replace(/\s*\|\s*Spotify$/i, '').trim();
       let title = rawTitle;
       let artist = '';
@@ -226,7 +308,21 @@ window.KPOPVERSE_LYRICS = (function () {
     }
   }
 
-  async function fetchLyrics(query, artistHint, titleHint, coverHint) {
+  function findGroupSpotifyUrl(artist, title) {
+    const groups = window.KPOPVERSE_GROUPS || [];
+    const aLow = String(artist || '').toLowerCase();
+    const tLow = String(title || '').toLowerCase();
+    for (const g of groups) {
+      if (g.topTrack && g.topTrack.url) {
+        if (g.name.toLowerCase() === aLow && g.topTrack.title.toLowerCase() === tLow) {
+          return g.topTrack.url;
+        }
+      }
+    }
+    return '';
+  }
+
+  async function fetchLyrics(query, artistHint, titleHint, coverHint, spotifyUrlHint) {
     stopPlayback();
     elapsedSec = 0;
     activeLineIdx = -1;
@@ -236,6 +332,7 @@ window.KPOPVERSE_LYRICS = (function () {
     let title = titleHint || '';
     let artist = artistHint || '';
     let cover = coverHint || '';
+    let spotifyUrl = spotifyUrlHint || '';
 
     const raw = String(query || '').trim();
     if (!raw && !title) {
@@ -248,12 +345,14 @@ window.KPOPVERSE_LYRICS = (function () {
     if (stage) stage.innerHTML = '<p class="lyrics-empty">Memuat lirik otomatis...</p>';
 
     if (isSpotifyUrl(raw)) {
+      spotifyUrl = raw;
       const meta = await resolveSpotifyMeta(raw);
       if (meta && meta.title) {
         title = meta.title;
         if (meta.artist) artist = meta.artist;
         if (meta.cover) cover = meta.cover;
       } else {
+        setMiniPlayer(spotifyUrl, true);
         setStatus('Link Spotify tidak bisa dibaca otomatis. Coba ketik "Nama Artis - Judul Lagu".');
         renderLines();
         return;
@@ -268,6 +367,10 @@ window.KPOPVERSE_LYRICS = (function () {
       }
     }
 
+    if (!spotifyUrl) {
+      spotifyUrl = findGroupSpotifyUrl(artist, title);
+    }
+    setMiniPlayer(spotifyUrl, true);
     setHeader(title, artist || 'KPOPVERSE LYRICS', cover);
 
     try {
@@ -281,7 +384,6 @@ window.KPOPVERSE_LYRICS = (function () {
         return;
       }
 
-      // Prefer exact synced lyrics match
       const best = results.find((r) => r.syncedLyrics) || results.find((r) => r.plainLyrics) || results[0];
       totalDurationSec = Number(best.duration) > 30 ? Number(best.duration) : 180;
       const finalTitle = best.trackName || title;
@@ -307,8 +409,7 @@ window.KPOPVERSE_LYRICS = (function () {
       const scrollBox = document.getElementById('lyricsScrollArea');
       if (scrollBox) scrollBox.scrollTop = 0;
       updateActiveHighlight(0, false);
-      setStatus(hasTimestamps ? 'Lirik tersinkronisasi siap. Tekan ▶ untuk mulai.' : 'Lirik otomatis siap (scroll halus). Tekan ▶ untuk mulai.');
-      // Hide input bar cleanly so view resembles minimal teleprompter
+      setStatus(hasTimestamps ? 'Lirik siap (abjad Latin + Korea dalam kurung).' : 'Lirik otomatis siap (scroll halus).');
       const controls = document.getElementById('lyricsInputPanel');
       if (controls) controls.classList.add('collapsed');
       startPlayback();
@@ -325,7 +426,12 @@ window.KPOPVERSE_LYRICS = (function () {
 
     (window.KPOPVERSE_GROUPS || []).forEach((g) => {
       if (g.topTrack && g.topTrack.title) {
-        const val = JSON.stringify({ artist: g.name, title: g.topTrack.title, cover: g.photo });
+        const val = JSON.stringify({
+          artist: g.name,
+          title: g.topTrack.title,
+          cover: g.photo,
+          url: g.topTrack.url || ''
+        });
         opts.push(`<option value='${escapeHtml(val)}'>★ ${escapeHtml(g.name)} — ${escapeHtml(g.topTrack.title)}</option>`);
       }
     });
@@ -334,7 +440,12 @@ window.KPOPVERSE_LYRICS = (function () {
     Object.keys(albumsObj).forEach((gName) => {
       const g = (window.KPOPVERSE_GROUPS || []).find((x) => x.name === gName);
       albumsObj[gName].forEach((a) => {
-        const val = JSON.stringify({ artist: gName, title: a.title, cover: a.cover || (g ? g.photo : '') });
+        const val = JSON.stringify({
+          artist: gName,
+          title: a.title,
+          cover: a.cover || (g ? g.photo : ''),
+          url: ''
+        });
         opts.push(`<option value='${escapeHtml(val)}'>${escapeHtml(gName)} — ${escapeHtml(a.title)} (${escapeHtml(a.year)})</option>`);
       });
     });
@@ -352,18 +463,19 @@ window.KPOPVERSE_LYRICS = (function () {
     if (prefill && (prefill.url || prefill.title)) {
       const input = document.getElementById('lyricsQueryInput');
       if (input) input.value = prefill.url || `${prefill.artist || ''} - ${prefill.title || ''}`.trim();
-      fetchLyrics(prefill.url || '', prefill.artist || '', prefill.title || '', prefill.cover || '');
+      fetchLyrics(prefill.url || '', prefill.artist || '', prefill.title || '', prefill.cover || '', prefill.url || '');
     } else if (!lines.length) {
-      // Load default sample quickly from NewJeans Ditto or current group
       const panel = document.getElementById('lyricsInputPanel');
       if (panel) panel.classList.remove('collapsed');
       setHeader('AUTO LIRIK', 'TEMPEL LINK SPOTIFY ATAU PILIH GRUP', './assets/images/groups/newjeans.jpg');
+      clearMiniPlayer();
       renderLines();
     }
   }
 
   function closeLyrics() {
     stopPlayback();
+    clearMiniPlayer();
     const overlay = document.getElementById('lyricsOverlay');
     if (!overlay) return;
     overlay.classList.remove('open');
@@ -375,7 +487,7 @@ window.KPOPVERSE_LYRICS = (function () {
     const gid = window.KPOPVERSE_NAV ? window.KPOPVERSE_NAV.getCurrentGroupId() : 'lesserafim';
     const g = (window.KPOPVERSE_GROUPS || []).find((x) => x.id === gid);
     if (g && g.topTrack) {
-      openLyrics({ artist: g.name, title: g.topTrack.title, cover: g.photo });
+      openLyrics({ artist: g.name, title: g.topTrack.title, cover: g.photo, url: g.topTrack.url || '' });
     } else {
       openLyrics();
     }
@@ -394,7 +506,7 @@ window.KPOPVERSE_LYRICS = (function () {
     document.getElementById('lyricsSearchForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const input = document.getElementById('lyricsQueryInput');
-      if (input) fetchLyrics(input.value, '', '', '');
+      if (input) fetchLyrics(input.value, '', '', '', '');
     });
 
     document.getElementById('lyricsQuickSelect')?.addEventListener('change', (e) => {
@@ -403,13 +515,13 @@ window.KPOPVERSE_LYRICS = (function () {
       try {
         const parsed = JSON.parse(val);
         const input = document.getElementById('lyricsQueryInput');
-        if (input) input.value = `${parsed.artist} - ${parsed.title}`;
-        fetchLyrics('', parsed.artist, parsed.title, parsed.cover || '');
+        if (input) input.value = parsed.url || `${parsed.artist} - ${parsed.title}`;
+        fetchLyrics(parsed.url || '', parsed.artist, parsed.title, parsed.cover || '', parsed.url || '');
       } catch (_) {}
     });
 
     document.getElementById('groupTrackLyricsBtn')?.addEventListener('click', openCurrentGroupLyrics);
   }
 
-  return { init, openLyrics, closeLyrics, openCurrentGroupLyrics, fetchLyrics };
+  return { init, openLyrics, closeLyrics, openCurrentGroupLyrics, fetchLyrics, romanizeHangul };
 })();
