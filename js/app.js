@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   window.KPOPVERSE_SPOTIFY.init();
   window.KPOPVERSE_DASHBOARD.init();
   window.KPOPVERSE_COMMENTS && window.KPOPVERSE_COMMENTS.init();
+  window.KPOPVERSE_LYRICS && window.KPOPVERSE_LYRICS.init();
 
 
   // Rotating hero group logo overlay (every 6 seconds)

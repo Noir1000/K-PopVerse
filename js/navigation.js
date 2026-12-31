@@ -213,6 +213,7 @@ window.KPOPVERSE_NAV = (function () {
         window.KPOPVERSE_COLLECTION.closeSlotUploadModal();
         window.KPOPVERSE_COLLECTION.closePcViewer();
         window.KPOPVERSE_COMMENTS && window.KPOPVERSE_COMMENTS.closeComments();
+        window.KPOPVERSE_LYRICS && window.KPOPVERSE_LYRICS.closeLyrics();
         window.KPOPVERSE_COLLECTION.closeCollection();
         window.KPOPVERSE_DASHBOARD.closeDashboard();
       }

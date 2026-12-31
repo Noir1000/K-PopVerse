@@ -16,6 +16,7 @@
     <nav class="topnav" aria-label="Navigasi utama">
       <a class="hide-mobile" href="#lobby" onclick="KPOPVERSE_NAV.showLobby();return false">Lobby</a>
       <a class="hide-mobile" href="#group/lesserafim" onclick="KPOPVERSE_NAV.openGroup('lesserafim');return false">Featured</a>
+      <button class="nav-icon-btn" id="lyricsOpenBtn" type="button" aria-label="Auto Lirik">LIRIK</button>
       <button class="nav-icon-btn" id="commentsOpenBtn" type="button" aria-label="Komentar">KOMENTAR</button>
       <button class="nav-icon-btn" id="searchOpenBtn" type="button" aria-label="Pencarian global">CARI</button>
       <button class="owner-corner" id="ownerLoginBtn" type="button" aria-controls="ownerDashboardOverlay">OWNER</button>
@@ -115,7 +116,10 @@
             <h3 id="groupTrackTitle">Top Track</h3>
             <small id="groupTrackMeta">Lagu terpopuler di Spotify</small>
           </div>
-          <a class="spotify-full-btn" id="groupTrackOpenBtn" href="#" target="_blank" rel="noopener noreferrer">Putar Full di Spotify ↗</a>
+          <div class="group-track-btns">
+            <button class="spotify-full-btn" id="groupTrackLyricsBtn" type="button">Lirik ↗</button>
+            <a class="spotify-full-btn" id="groupTrackOpenBtn" href="#" target="_blank" rel="noopener noreferrer">Putar Full di Spotify ↗</a>
+          </div>
         </div>
         <iframe id="groupSpotifyFrame" title="Group top track Spotify player" src="" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
         <small class="group-track-note">Catatan: browser HP seperti Chrome Android sering membatasi autoplay otomatis di dalam embed—jika belum berbunyi otomatis, ketuk tombol Play satu kali.</small>
@@ -399,6 +403,46 @@
     </div>
   </div>
 
+  <!-- Official lyrics search overlay -->
+  <div class="lyrics-overlay" id="lyricsOverlay" aria-hidden="true">
+    <div class="lyrics-shell">
+      <div class="lyrics-input-panel" id="lyricsInputPanel">
+        <form class="lyrics-search-form" id="lyricsSearchForm">
+          <input id="lyricsQueryInput" type="search" placeholder="Ketik: Artis - Judul Lagu..." autocomplete="off">
+          <button class="btn" type="submit">CARI LIRIK</button>
+        </form>
+        <select id="lyricsQuickSelect" class="lyrics-quick-select" aria-label="Pilih dari lagu atau album grup">
+          <option value="">Pilih dari lagu populer / album grup...</option>
+        </select>
+        <div class="lyrics-status" id="lyricsStatus" aria-live="polite">Cari halaman lirik resmi di Musixmatch, atau pilih lagu dari daftar grup.</div>
+      </div>
+
+      <div class="lyrics-scroll-area" id="lyricsScrollArea">
+        <div class="lyrics-header">
+          <img id="lyricsCoverImg" class="lyrics-cover" src="./assets/images/groups/newjeans.jpg" alt="Album cover">
+          <div class="lyrics-meta">
+            <h2 id="lyricsSongTitle">CARI LIRIK RESMI</h2>
+            <p id="lyricsArtistName">MUSIXMATCH</p>
+          </div>
+          <button class="lyrics-search-toggle" id="lyricsToggleSearchBtn" type="button" title="Ubah lagu">Cari Lagu</button>
+        </div>
+        <div class="lyrics-lines" id="lyricsLines">
+          <p class="lyrics-empty">Ketik artis dan judul lagu, lalu gunakan tautan pencarian Musixmatch. Lirik ditampilkan di sumber resminya.</p>
+        </div>
+      </div>
+
+      <div class="lyrics-bottom">
+        <div class="lyrics-controls">
+          <button class="lyrics-circle-btn" id="lyricsCloseBtn" type="button" aria-label="Tutup lirik">×</button>
+          <div class="lyrics-action-links">
+            <a class="lyrics-action-link" id="lyricsProviderLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Buka pencarian Musixmatch ↗</a>
+            <a class="lyrics-action-link" id="lyricsSpotifyLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Buka Spotify ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -410,6 +454,7 @@
   <script src="./js/dashboard.js" defer></script>
   <script src="./js/navigation.js" defer></script>
   <script src="./js/comments.js" defer></script>
+  <script src="./js/lyrics.js" defer></script>
   <script src="./js/app.js" defer></script>
 </body>
 </html>
