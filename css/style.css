@@ -2480,27 +2480,6 @@ img {
   padding-top: 8px;
 }
 
-.lyrics-action-links {
-  display: flex;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.lyrics-action-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 42px;
-  padding: 8px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #f8f5fb;
-  font-size: 12px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
 .lyrics-circle-btn {
   width: 44px;
   height: 44px;
@@ -2541,4 +2520,34 @@ img {
   width: 1px;
   height: 16px;
   background: rgba(255, 255, 255, 0.25);
+}
+
+/* Romanization + Hangul in parentheses & mini Spotify player */
+.lyrics-line .lyrics-rom {
+  display: block;
+}
+
+.lyrics-line .lyrics-ko {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.56em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.lyrics-line.active .lyrics-ko {
+  color: rgba(212, 166, 255, 0.85);
+}
+
+.lyrics-player-wrap {
+  padding: 8px 16px 0;
+  background: #0a0a0c;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lyrics-player-wrap iframe {
+  border: 0;
+  border-radius: 10px;
+  display: block;
 }
