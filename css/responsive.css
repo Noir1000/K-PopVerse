@@ -1,0 +1,260 @@
+/* Mobile-first responsive rules tested for 360px, 375px, 390px, 430px, tablet, desktop */
+
+@media (max-width: 1100px) {
+  .member-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pill {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .member-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .member-detail-card {
+    grid-template-columns: 220px 1fr;
+  }
+  .album-list {
+    grid-template-columns: 1fr;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .top {
+    height: 60px;
+    padding: 0 4vw;
+    gap: 8px;
+  }
+  .brand {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+  }
+  .topnav {
+    gap: 8px;
+    font-size: 10px;
+  }
+  .topnav a.hide-mobile {
+    display: none;
+  }
+  .nav-icon-btn {
+    padding: 7px 9px;
+    font-size: 9px;
+    min-height: 36px;
+  }
+  .owner-corner {
+    padding: 7px 10px;
+    font-size: 9px;
+    min-height: 36px;
+  }
+  .hero {
+    padding: 54px 0 42px;
+    min-height: 460px;
+  }
+  .hero::before {
+    top: 80px;
+    right: -40px;
+  }
+  .hero h1 {
+    font-size: clamp(44px, 13vw, 76px);
+  }
+  .intro {
+    font-size: 13px;
+  }
+  .soundtrack {
+    grid-template-columns: 1fr;
+    padding: 22px;
+    margin: 34px 0 50px;
+    gap: 16px;
+  }
+  .vinyl-stage {
+    min-height: 195px;
+  }
+  .vinyl {
+    width: 170px;
+  }
+  .section-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 38px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .card {
+    min-height: 320px;
+    padding: 20px;
+  }
+  .card h3 {
+    font-size: clamp(32px, 9.5vw, 52px);
+  }
+  .card .card-watermark {
+    font-size: clamp(46px, 13vw, 84px);
+  }
+  .group-hero {
+    min-height: 320px;
+    padding: 22px;
+  }
+  .group-hero::after {
+    display: none;
+  }
+  .detail-intro {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 28px 0;
+  }
+  .archive-links {
+    grid-template-columns: 1fr;
+  }
+  .member-detail-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 16px;
+  }
+  .member-detail-photo {
+    max-width: 260px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .search-results {
+    grid-template-columns: 1fr;
+  }
+  .collection-overlay,
+  .modal-overlay {
+    padding: 18px 4vw 50px;
+  }
+  .collection-form {
+    grid-template-columns: 1fr;
+  }
+  .footer {
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px 4vw;
+  }
+}
+
+@media (max-width: 520px) {
+  .member-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .member-tile {
+    padding: 9px;
+  }
+  .member-info b {
+    font-size: 13px;
+  }
+  .member-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .member-facts-grid {
+    grid-template-columns: 1fr;
+  }
+  .collection-grid {
+    grid-template-columns: 1fr;
+  }
+  .btn {
+    min-height: 44px;
+  }
+  .hero-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 390px) {
+  .card {
+    min-height: 270px;
+    padding: 16px;
+  }
+  .kpi-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .kpi-card {
+    padding: 14px;
+  }
+  .kpi-card strong {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+  .member-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .detail-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Swipeable 3x3 Binder Mobile Polish (360px - 430px) */
+@media (max-width: 760px) {
+  .binder-page {
+    padding: 12px 10px 10px 24px;
+  }
+  .binder-rings {
+    left: 6px;
+  }
+  .binder-rings span {
+    width: 10px;
+    height: 10px;
+  }
+  .binder-grid {
+    gap: 7px;
+  }
+  .slot-plus {
+    font-size: 22px;
+  }
+  .slot-hint {
+    font-size: 8px;
+  }
+  .slot-caption {
+    font-size: 8px;
+    padding: 12px 4px 4px;
+  }
+  .pc-viewer-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 14px;
+  }
+  .pc-viewer-image-wrap {
+    max-width: 240px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 390px) {
+  .binder-page {
+    padding: 10px 8px 8px 20px;
+  }
+  .binder-grid {
+    gap: 5px;
+  }
+  .slot-plus {
+    font-size: 20px;
+  }
+  .slot-hint {
+    display: none;
+  }
+}

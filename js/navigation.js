@@ -1,0 +1,222 @@
+/**
+ * KPOPVERSE ARCHIVE — Unified Hash Routing & Global Search
+ * Satu fungsi renderGroup() untuk baik klik langsung maupun URL hash
+ * agar 35 foto member SELALU tampil di semua jalur navigasi.
+ */
+window.KPOPVERSE_NAV = (function () {
+  let currentGroupId = 'lesserafim';
+
+  function getCurrentGroupId() {
+    return currentGroupId;
+  }
+
+  function showLobby(pushHash) {
+    const lobby = document.getElementById('lobby');
+    const groupPage = document.getElementById('groupPage');
+    if (groupPage) groupPage.classList.remove('show');
+    if (lobby) lobby.classList.add('show');
+    if (pushHash !== false && location.hash !== '#lobby') {
+      history.replaceState(null, '', '#lobby');
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function openGroup(id, pushHash) {
+    const g = window.KPOPVERSE_GROUPS.find((x) => x.id === id);
+    if (!g) {
+      showLobby(false);
+      return;
+    }
+    currentGroupId = g.id;
+
+    document.getElementById('groupName').textContent = g.name;
+    document.getElementById('groupAgency').textContent = g.agency;
+    document.getElementById('groupGen').textContent = g.gen;
+    document.getElementById('groupDebut').textContent = g.debutDate;
+    document.getElementById('groupFandom').textContent = g.fandom;
+    document.getElementById('groupStatus').textContent = g.owned ? 'Koleksi tersedia' : 'Belum diisi';
+    document.getElementById('groupSub').textContent = `${g.agency} · ${g.gen.toUpperCase()} · ${g.fandom}`;
+    document.getElementById('detailTitle').textContent = g.headline;
+    document.getElementById('detailDescription').textContent = g.description;
+
+    const hero = document.getElementById('groupHero');
+    const heroImg = document.getElementById('groupHeroImg');
+    if (heroImg && g.photo) {
+      heroImg.src = g.photo;
+      heroImg.alt = `${g.name} — full member photo`;
+    }
+    hero.style.setProperty('--glow', g.glow);
+    hero.style.setProperty('--accent', g.color);
+
+    // Render seluruh foto member terverifikasi melalui satu jalur tunggal
+    window.KPOPVERSE_MEMBERS_UI.renderMemberGrid(g);
+
+    if (pushHash !== false && location.hash !== `#group/${g.id}`) {
+      location.hash = `group/${g.id}`;
+    }
+
+    document.getElementById('lobby').classList.remove('show');
+    document.getElementById('groupPage').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function handleHash() {
+    const h = location.hash || '';
+    if (h.startsWith('#group/')) {
+      openGroup(h.slice(7), false);
+    } else {
+      showLobby(false);
+    }
+  }
+
+  function openSearch() {
+    const overlay = document.getElementById('searchOverlay');
+    const input = document.getElementById('globalSearchInput');
+    if (!overlay) return;
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    renderSearchResults(input ? input.value : '');
+    setTimeout(() => input && input.focus(), 60);
+  }
+
+  function closeSearch() {
+    const overlay = document.getElementById('searchOverlay');
+    if (!overlay) return;
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function escapeHtml(v) {
+    return String(v || '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  function renderSearchResults(rawQuery) {
+    const container = document.getElementById('globalSearchResults');
+    if (!container) return;
+    const q = String(rawQuery || '').trim().toLowerCase();
+
+    const matches = [];
+    // Groups
+    window.KPOPVERSE_GROUPS.forEach((g) => {
+      if (!q || `${g.name} ${g.agency} ${g.fandom} ${g.gen}`.toLowerCase().includes(q)) {
+        matches.push({
+          type: 'GROUP',
+          title: g.name,
+          sub: `${g.agency} · ${g.gen} · ${g.fandom}`,
+          photo: g.photo,
+          action: () => { closeSearch(); openGroup(g.id); }
+        });
+      }
+    });
+    // 35 Members
+    window.KPOPVERSE_MEMBERS_UI.getAllMembers().forEach((m) => {
+      if (!q || `${m.name} ${m.real} ${m.groupName} ${m.nationality}`.toLowerCase().includes(q)) {
+        matches.push({
+          type: 'MEMBER',
+          title: m.name,
+          sub: `${m.groupName} · ${m.real} · ${m.status}`,
+          photo: m.photo,
+          action: () => {
+            closeSearch();
+            openGroup(m.groupId);
+            window.KPOPVERSE_MEMBERS_UI.openMemberDetail(m.groupId, m.name);
+          }
+        });
+      }
+    });
+    // Albums
+    Object.keys(window.KPOPVERSE_ALBUMS).forEach((gName) => {
+      const g = window.KPOPVERSE_GROUPS.find((x) => x.name === gName);
+      window.KPOPVERSE_ALBUMS[gName].forEach((a) => {
+        if (q && `${a.title} ${gName} ${a.type} ${a.year}`.toLowerCase().includes(q)) {
+          matches.push({
+            type: 'ALBUM',
+            title: a.title,
+            sub: `${gName} · ${a.type} (${a.year})`,
+            photo: g ? g.photo : '',
+            action: () => {
+              closeSearch();
+              if (g) openGroup(g.id);
+              window.KPOPVERSE_COLLECTION.openAlbums(g ? g.id : 'lesserafim');
+            }
+          });
+        }
+      });
+    });
+    // Public collection items
+    window.KPOPVERSE_COLLECTION.loadPublicItems().forEach((item) => {
+      if (q && `${item.name} ${item.group} ${item.member} ${item.era} ${item.category}`.toLowerCase().includes(q)) {
+        matches.push({
+          type: item.category.toUpperCase(),
+          title: item.name,
+          sub: `${item.group}${item.member ? ' · ' + item.member : ''} · ${item.status}`,
+          photo: item.photoUrl || '',
+          action: () => {
+            closeSearch();
+            window.KPOPVERSE_COLLECTION.openCollection(item.category === 'Photocard' ? 'photocard' : 'merch');
+          }
+        });
+      }
+    });
+
+    const limited = q ? matches.slice(0, 30) : matches.slice(0, 12);
+    if (!limited.length) {
+      container.innerHTML = `<div class="empty-state">Tidak ditemukan hasil untuk "${escapeHtml(rawQuery)}".</div>`;
+      return;
+    }
+    container.innerHTML = limited.map((m, idx) => `
+      <article class="search-result-card" data-sr-idx="${idx}" role="button" tabindex="0">
+        ${m.photo ? `<img src="${escapeHtml(m.photo)}" alt="${escapeHtml(m.title)}" loading="lazy" />` : ''}
+        <div>
+          <div class="sr-badge">${escapeHtml(m.type)}</div>
+          <strong>${escapeHtml(m.title)}</strong>
+          <span>${escapeHtml(m.sub)}</span>
+        </div>
+      </article>
+    `).join('');
+
+    container.querySelectorAll('.search-result-card').forEach((card) => {
+      const idx = Number(card.dataset.srIdx);
+      const item = limited[idx];
+      if (!item) return;
+      card.addEventListener('click', item.action);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          item.action();
+        }
+      });
+    });
+  }
+
+  function init() {
+    window.addEventListener('hashchange', handleHash);
+    document.getElementById('searchOpenBtn')?.addEventListener('click', openSearch);
+    document.getElementById('globalSearchInput')?.addEventListener('input', (e) => {
+      renderSearchResults(e.target.value);
+    });
+    document.getElementById('randomBtn')?.addEventListener('click', () => {
+      const g = window.KPOPVERSE_GROUPS[Math.floor(Math.random() * window.KPOPVERSE_GROUPS.length)];
+      openGroup(g.id);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSearch();
+        window.KPOPVERSE_MEMBERS_UI.closeMemberDetail();
+        window.KPOPVERSE_COLLECTION.closeAlbums();
+        window.KPOPVERSE_COLLECTION.closeSlotUploadModal();
+        window.KPOPVERSE_COLLECTION.closePcViewer();
+        window.KPOPVERSE_COMMENTS && window.KPOPVERSE_COMMENTS.closeComments();
+        window.KPOPVERSE_COLLECTION.closeCollection();
+        window.KPOPVERSE_DASHBOARD.closeDashboard();
+      }
+    });
+    handleHash();
+  }
+
+  return { init, openGroup, showLobby, openSearch, closeSearch, getCurrentGroupId };
+})();

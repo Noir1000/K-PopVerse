@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07070b">
+  <meta name="description" content="KPOPVERSE ARCHIVE — personal K-pop collection archive">
+  <title>KPOPVERSE ARCHIVE — Your K-pop universe</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  <link rel="stylesheet" href="./css/animation.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#lobby" onclick="KPOPVERSE_NAV.showLobby();return false">KPOPVERSE<span>.</span> ARCHIVE</a>
+    <nav class="topnav" aria-label="Navigasi utama">
+      <a class="hide-mobile" href="#lobby" onclick="KPOPVERSE_NAV.showLobby();return false">Lobby</a>
+      <a class="hide-mobile" href="#group/lesserafim" onclick="KPOPVERSE_NAV.openGroup('lesserafim');return false">Featured</a>
+      <button class="nav-icon-btn" id="commentsOpenBtn" type="button" aria-label="Komentar">KOMENTAR</button>
+      <button class="nav-icon-btn" id="searchOpenBtn" type="button" aria-label="Pencarian global">CARI</button>
+      <button class="owner-corner" id="ownerLoginBtn" type="button" aria-controls="ownerDashboardOverlay">OWNER</button>
+    </nav>
+    <span class="pill">PERSONAL COLLECTION / PUBLIC ARCHIVE</span>
+  </header>
+
+  <main id="lobby" class="page show">
+    <div class="wrap">
+      <section class="hero">
+        <div class="hero-logo-rotator" id="heroLogoRotator" aria-hidden="true">
+          <img class="hero-logo-slide active" src="./assets/icons/logos/lesserafim.svg" alt="">
+          <img class="hero-logo-slide" src="./assets/icons/logos/illit.svg" alt="">
+          <img class="hero-logo-slide" src="./assets/icons/logos/newjeans.svg" alt="">
+          <img class="hero-logo-slide" src="./assets/icons/logos/babymonster.svg" alt="">
+          <img class="hero-logo-slide" src="./assets/icons/logos/aespa.svg" alt="">
+          <img class="hero-logo-slide" src="./assets/icons/logos/twice.svg" alt="">
+          <img class="hero-logo-slide" src="./assets/icons/logos/ive.svg" alt="">
+          <img class="hero-logo-slide" src="./assets/icons/logos/itzy.svg" alt="">
+        </div>
+        <h1>K-POP, <em>MY WAY.</em></h1>
+        <div class="made-by-rey">Made By Rey</div>
+        <p class="intro">Ruang digital pribadi untuk musik yang disukai, profil 46 member dari 8 girl group pilihan, serta arsip album dan photocard binder.</p>
+        <div class="hero-meta"><span>SONGS</span><i></i><span>46 MEMBERS</span><i></i><span>PHOTOCARD BINDER</span></div>
+        <div class="hero-actions">
+          <button class="btn" id="randomBtn" type="button">Kejutkan Saya ↗</button>
+          <button class="btn secondary" type="button" onclick="document.getElementById('directory').scrollIntoView({behavior:'smooth'})">Jelajahi grup ↓</button>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <b>LE SSERAFIM</b> ✦ ILLIT ✦ NewJeans ✦ BABYMONSTER ✦ aespa ✦ TWICE ✦ IVE ✦ ITZY ✦ <b>YOUR K-POP UNIVERSE</b> ✦ LE SSERAFIM ✦ ILLIT ✦ NewJeans ✦ BABYMONSTER ✦ aespa ✦ TWICE ✦ IVE ✦ ITZY ✦
+        </div>
+      </div>
+
+      <section class="soundtrack" id="soundtrack">
+        <div class="soundtrack-copy">
+          <div class="eyebrow">PERSONAL SOUNDTRACK</div>
+          <h2>On repeat.</h2>
+          <p>Satu lagu, satu album, atau satu playlist pilihan pemilik yang sedang diputar di arsip ini. Pengunjung dapat mendengarkan langsung melalui pemutar Spotify resmi.</p>
+          <small class="soundtrack-status-note" id="spotifyMessage" aria-live="polite">Memuat soundtrack pilihan pemilik...</small>
+        </div>
+        <div class="vinyl-stage">
+          <div class="vinyl" id="vinylDisc" aria-hidden="true">
+            <div class="vinyl-label"><span>KPOPVERSE</span><b>♪</b></div>
+          </div>
+          <div class="vinyl-caption">
+            <span class="vinyl-dot"></span>
+            <span id="vinylStatus">WAITING FOR A TRACK</span>
+          </div>
+        </div>
+        <div class="spotify-player" id="spotifyPlayer" hidden>
+          <iframe id="spotifyFrame" title="Spotify player" src="" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+      </section>
+
+      <section id="directory">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">The directory</div>
+            <h2>Choose your stage.</h2>
+          </div>
+          <div class="count" id="groupCount">08 GROUPS / THE LINEUP</div>
+        </div>
+        <div class="directory-kicker">Jelajahi 8 girl group pilihan · 46 member dengan foto resmi terverifikasi</div>
+        <div class="filters" role="group" aria-label="Filter generasi">
+          <button class="filter active" data-filter="all" type="button">Semua</button>
+          <button class="filter" data-filter="Gen 3" type="button">Gen 3</button>
+          <button class="filter" data-filter="Gen 4" type="button">Gen 4</button>
+          <button class="filter" data-filter="Gen 5" type="button">Gen 5</button>
+        </div>
+        <div class="grid" id="groupGrid"></div>
+        <p class="note">Website ini merupakan arsip penggemar independen dan tidak berafiliasi dengan agensi mana pun.</p>
+      </section>
+    </div>
+  </main>
+
+  <main id="groupPage" class="page">
+    <div class="wrap">
+      <section class="group-hero" id="groupHero">
+        <img id="groupHeroImg" class="group-hero-img" src="./assets/images/groups/lesserafim.jpg" alt="" />
+        <div class="group-hero-scrim" aria-hidden="true"></div>
+        <a class="back" href="#lobby" onclick="KPOPVERSE_NAV.showLobby();return false">← BACK TO LOBBY</a>
+        <div class="eyebrow">GROUP PROFILE / PERSONAL ARCHIVE</div>
+        <h1 id="groupName">LE SSERAFIM</h1>
+        <div class="sub" id="groupSub">SOURCE MUSIC · GEN 4 · FEARNOT</div>
+      </section>
+
+      <section class="detail-intro">
+        <div>
+          <div class="eyebrow">GET TO KNOW THE GROUP</div>
+          <h2 id="detailTitle">Fearless in music and performance.</h2>
+          <p id="detailDescription"></p>
+        </div>
+        <div class="detail-facts">
+          <div class="detail-fact"><small>Agency</small><strong id="groupAgency">SOURCE MUSIC</strong></div>
+          <div class="detail-fact"><small>Generation</small><strong id="groupGen">Gen 4</strong></div>
+          <div class="detail-fact"><small>Debut Date</small><strong id="groupDebut">2 Mei 2022</strong></div>
+          <div class="detail-fact"><small>Fandom</small><strong id="groupFandom">FEARNOT</strong></div>
+          <div class="detail-fact" style="grid-column:1/-1"><small>Collection Status</small><strong id="groupStatus">Koleksi tersedia</strong></div>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <div class="detail-section-head">
+          <div>
+            <div class="eyebrow">THE LINEUP</div>
+            <h2>Members</h2>
+          </div>
+          <span class="count" id="memberCount">5 MEMBERS</span>
+        </div>
+        <div class="member-grid" id="memberGrid"></div>
+      </section>
+
+      <section class="detail-section">
+        <div class="detail-section-head">
+          <div>
+            <div class="eyebrow">EXPLORE THE ARCHIVE</div>
+            <h2>Inside the collection.</h2>
+          </div>
+        </div>
+        <div class="archive-links">
+          <article class="archive-link" role="button" tabindex="0" onclick="KPOPVERSE_COLLECTION.openAlbums()" onkeydown="if(event.key==='Enter')KPOPVERSE_COLLECTION.openAlbums()">
+            <b>Albums &amp; Releases</b>
+            <span>Daftar album resmi, tipe rilisan, tahun, dan tautan Spotify.</span>
+            <em>EXPLORE RELEASES ↗</em>
+          </article>
+          <article class="archive-link" role="button" tabindex="0" onclick="KPOPVERSE_COLLECTION.openCollection('photocard')" onkeydown="if(event.key==='Enter')KPOPVERSE_COLLECTION.openCollection('photocard')">
+            <b>Photocards &amp; Binder</b>
+            <span>Binder 3×3 yang bisa di-swipe kiri/kanan. Ketuk slot kosong untuk upload foto.</span>
+            <em>OPEN BINDER ↗</em>
+          </article>
+          <article class="archive-link" role="button" tabindex="0" onclick="KPOPVERSE_COLLECTION.openCollection('merch')" onkeydown="if(event.key==='Enter')KPOPVERSE_COLLECTION.openCollection('merch')">
+            <b>Albums, Merch &amp; Wishlist</b>
+            <span>Koleksi fisik, album yang dimiliki, merchandise, dan wishlist.</span>
+            <em>OPEN COLLECTION ↗</em>
+          </article>
+        </div>
+        <p class="detail-note" style="margin-top:18px">Ini adalah profil grup publik. Harga pembelian, informasi transaksi, dan catatan pribadi hanya dapat diakses oleh pemilik melalui Owner Dashboard.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>KPOPVERSE ARCHIVE</span>
+    <span>A PERSONAL K-POP COLLECTION · STATIC READY</span>
+  </footer>
+
+  <!-- Member Profile Details Modal -->
+  <div class="modal-overlay" id="memberModal" aria-hidden="true" onclick="if(event.target===this)KPOPVERSE_MEMBERS_UI.closeMemberDetail()">
+    <div class="modal-shell narrow">
+      <header class="collection-head">
+        <div>
+          <div class="eyebrow">MEMBER PROFILE DETAILS</div>
+          <h2>Artist Card</h2>
+        </div>
+        <button class="close-collection" type="button" onclick="KPOPVERSE_MEMBERS_UI.closeMemberDetail()">CLOSE ×</button>
+      </header>
+      <div id="memberModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Albums & Releases Overlay -->
+  <div class="modal-overlay" id="albumOverlay" aria-hidden="true" onclick="if(event.target===this)KPOPVERSE_COLLECTION.closeAlbums()">
+    <div class="modal-shell">
+      <header class="collection-head">
+        <div>
+          <div class="eyebrow">DISCOGRAPHY / PUBLIC ARCHIVE</div>
+          <h2 id="albumGroupTitle">Releases</h2>
+        </div>
+        <button class="close-collection" type="button" onclick="KPOPVERSE_COLLECTION.closeAlbums()">CLOSE ×</button>
+      </header>
+      <div class="album-list" id="albumList"></div>
+    </div>
+  </div>
+
+  <!-- Global Search Overlay -->
+  <div class="modal-overlay" id="searchOverlay" aria-hidden="true" onclick="if(event.target===this)KPOPVERSE_NAV.closeSearch()">
+    <div class="modal-shell narrow">
+      <header class="collection-head">
+        <div>
+          <div class="eyebrow">GLOBAL SEARCH</div>
+          <h2>Cari Arsip</h2>
+        </div>
+        <button class="close-collection" type="button" onclick="KPOPVERSE_NAV.closeSearch()">CLOSE ×</button>
+      </header>
+      <input class="search-input" id="globalSearchInput" type="search" placeholder="Cari grup, member, album, atau photocard..." autocomplete="off">
+      <div class="search-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- Collection Overlay (Swipeable 3x3 Photocard Binder + Merch/Album View) -->
+  <div class="collection-overlay" id="collectionOverlay" aria-hidden="true">
+    <div class="collection-shell">
+      <header class="collection-head">
+        <div>
+          <div class="eyebrow" id="collectionEyebrow">PERSONAL ARCHIVE</div>
+          <h2 id="collectionTitle">Photocard Binder</h2>
+          <div class="count" id="collectionSubtitle">Geser kiri/kanan untuk membalik halaman binder 9-slot.</div>
+        </div>
+        <button class="close-collection" type="button" onclick="KPOPVERSE_COLLECTION.closeCollection()">CLOSE ×</button>
+      </header>
+
+      <div class="collection-tabs">
+        <button id="tabAll" class="active" type="button" onclick="KPOPVERSE_COLLECTION.setStatusFilter('All')">All</button>
+        <button id="tabOwned" type="button" onclick="KPOPVERSE_COLLECTION.setStatusFilter('Owned')">Owned</button>
+        <button id="tabWishlist" type="button" onclick="KPOPVERSE_COLLECTION.setStatusFilter('Wishlist')">Wishlist</button>
+        <button id="tabTrade" type="button" onclick="KPOPVERSE_COLLECTION.setStatusFilter('Trade')">Trade</button>
+      </div>
+
+      <div class="collection-tools">
+        <select id="collectionGroupFilter" aria-label="Filter grup"><option value="all">Semua Grup</option></select>
+        <input id="collectionSearch" type="search" placeholder="Cari album atau merch...">
+      </div>
+
+      <p class="privacy-hint" id="collectionPrivacyHint"></p>
+
+      <!-- SWIPEABLE 3x3 PHOTOCARD BINDER -->
+      <section id="binderView" class="binder-section">
+        <div class="binder-topbar">
+          <button class="binder-nav-btn" id="binderPrevBtn" type="button" aria-label="Halaman sebelumnya">←</button>
+          <span class="binder-page-indicator" id="binderPageIndicator">HALAMAN 1 / 2</span>
+          <button class="binder-nav-btn" id="binderNextBtn" type="button" aria-label="Halaman berikutnya">→</button>
+        </div>
+
+        <div class="binder-viewport" id="binderViewport">
+          <div class="binder-track" id="binderTrack"></div>
+        </div>
+
+        <div class="binder-footer-bar">
+          <div class="binder-dots" id="binderDots"></div>
+          <button class="mini-btn primary" id="binderAddPageBtn" type="button" hidden>+ TAMBAH HALAMAN</button>
+        </div>
+      </section>
+
+      <!-- ALBUMS & MERCH LIST VIEW -->
+      <section id="merchListView" hidden>
+        <form class="collection-form" id="collectionForm" hidden>
+          <input id="itemName" placeholder="Nama album / merch" required>
+          <select id="itemGroup" required></select>
+          <select id="itemCategory">
+            <option>Album</option>
+            <option>Lightstick</option>
+            <option>Photobook</option>
+            <option>Merchandise</option>
+            <option>Other</option>
+          </select>
+          <select id="itemStatus">
+            <option>Owned</option>
+            <option>Wishlist</option>
+            <option>Trade</option>
+          </select>
+          <input id="itemEra" placeholder="Era / Versi (opsional)">
+          <input id="itemPhoto" type="file" accept="image/*" aria-label="Unggah foto item">
+          <textarea id="itemDesc" placeholder="Deskripsi publik singkat (opsional)"></textarea>
+          <input id="itemPrice" type="number" min="0" placeholder="Harga beli - PRIVAT (opsional)">
+          <input id="itemNote" placeholder="Catatan pribadi - PRIVAT (opsional)">
+          <label class="span-2" style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)">
+            <input id="itemPublic" type="checkbox" checked style="width:auto"> Tampilkan di halaman publik (harga &amp; catatan tetap privat)
+          </label>
+          <button class="btn span-2" type="submit" style="justify-self:start">SIMPAN KOLEKSI +</button>
+        </form>
+        <div class="collection-grid" id="collectionGrid"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Quick Upload / Edit Binder Slot Modal -->
+  <div class="modal-overlay" id="slotModal" aria-hidden="true" onclick="if(event.target===this)KPOPVERSE_COLLECTION.closeSlotUploadModal()">
+    <div class="modal-shell narrow">
+      <header class="collection-head">
+        <div>
+          <div class="eyebrow">PHOTOCARD BINDER SLOT</div>
+          <h2 id="slotModalTitle">Upload Photocard</h2>
+        </div>
+        <button class="close-collection" type="button" onclick="KPOPVERSE_COLLECTION.closeSlotUploadModal()">CLOSE ×</button>
+      </header>
+      <form class="collection-form" id="slotUploadForm">
+        <div class="span-2 slot-upload-drop">
+          <img id="slotPreviewImg" alt="Preview photocard" hidden />
+          <label for="slotPhotoInput" class="btn secondary" style="display:inline-block;cursor:pointer">PILIH FOTO DARI HP / GALERI</label>
+          <input id="slotPhotoInput" type="file" accept="image/*" hidden>
+          <small style="display:block;color:var(--muted);margin-top:8px">Otomatis dikompres agar ringan dan cepat dimuat di Android.</small>
+        </div>
+        <input id="slotName" placeholder="Nama photocard (mis. Chaewon Rudolf)" required>
+        <select id="slotGroup" required></select>
+        <input id="slotMember" placeholder="Nama member (mis. Kim Chaewon)">
+        <input id="slotEra" placeholder="Era / Album (mis. UNFORGIVEN)">
+        <input id="slotPcType" placeholder="Jenis (Album PC / POB / Lucky Draw)">
+        <select id="slotStatus">
+          <option>Owned</option>
+          <option>Wishlist</option>
+          <option>Trade</option>
+        </select>
+        <select id="slotFrame" aria-label="Bingkai kartu">
+          <option value="standard">Bingkai: Standard Matte</option>
+          <option value="holo">Bingkai: Holo Rare (Rainbow)</option>
+          <option value="gold">Bingkai: Gold VMAX (Metallic)</option>
+          <option value="prism">Bingkai: Dark Prism (Violet-Cyan)</option>
+        </select>
+        <select id="slotCondition">
+          <option>Mint</option>
+          <option>Good</option>
+          <option>Fair</option>
+        </select>
+        <input id="slotPrice" type="number" min="0" placeholder="Harga beli - PRIVAT (opsional)">
+        <input id="slotNote" placeholder="Catatan pribadi - PRIVAT (opsional)" class="span-2">
+        <label class="span-2" style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)">
+          <input id="slotPublic" type="checkbox" checked style="width:auto"> Tampilkan di binder publik (harga &amp; catatan tetap privat)
+        </label>
+        <button class="btn span-2" id="slotSubmitBtn" type="submit" style="width:100%">SIMPAN KE SLOT BINDER</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Photocard Detail Viewer Modal -->
+  <div class="modal-overlay" id="pcViewerModal" aria-hidden="true" onclick="if(event.target===this)KPOPVERSE_COLLECTION.closePcViewer()">
+    <div class="modal-shell narrow">
+      <header class="collection-head">
+        <div>
+          <div class="eyebrow">PHOTOCARD DETAIL</div>
+          <h2>Binder Card</h2>
+        </div>
+        <button class="close-collection" type="button" onclick="KPOPVERSE_COLLECTION.closePcViewer()">CLOSE ×</button>
+      </header>
+      <div id="pcViewerBody"></div>
+    </div>
+  </div>
+
+  <!-- Owner Dashboard Overlay -->
+  <div class="modal-overlay" id="ownerDashboardOverlay" aria-hidden="true" onclick="if(event.target===this)KPOPVERSE_DASHBOARD.closeDashboard()">
+    <div class="modal-shell">
+      <header class="collection-head">
+        <div>
+          <div class="eyebrow">OWNER CONTROL</div>
+          <h2>Owner Dashboard</h2>
+        </div>
+        <button class="close-collection" type="button" onclick="KPOPVERSE_DASHBOARD.closeDashboard()">CLOSE ×</button>
+      </header>
+      <div id="ownerDashboardBody"></div>
+    </div>
+  </div>
+
+
+  <!-- Guestbook / Komentar Overlay -->
+  <div class="modal-overlay" id="commentsOverlay" aria-hidden="true" onclick="if(event.target===this)KPOPVERSE_COMMENTS.closeComments()">
+    <div class="modal-shell narrow">
+      <header class="collection-head">
+        <div>
+          <div class="eyebrow">GUESTBOOK / COMMUNITY</div>
+          <h2>Komentar</h2>
+          <div class="count" id="commentCountLabel">1 KOMENTAR</div>
+        </div>
+        <button class="close-collection" type="button" onclick="KPOPVERSE_COMMENTS.closeComments()">CLOSE ×</button>
+      </header>
+      <form class="collection-form" id="commentForm">
+        <input id="commentName" placeholder="Nama kamu" required maxlength="40">
+        <select id="commentGroup" aria-label="Grup favorit"><option value="Umum">Umum</option></select>
+        <textarea id="commentText" placeholder="Tulis komentar, bias favorit, atau rekomendasi lagu..." required maxlength="400"></textarea>
+        <button class="btn span-2" type="submit" style="justify-self:start">KIRIM KOMENTAR ↗</button>
+      </form>
+      <p class="privacy-hint">Komentar tersimpan di browser ini. Untuk komentar publik lintas perangkat, pemilik dapat menghubungkannya ke tabel <code>comments</code> di Supabase.</p>
+      <div class="comments-list" id="commentsList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/supabase.js" defer></script>
+  <script src="./js/groups.js" defer></script>
+  <script src="./js/members.js" defer></script>
+  <script src="./js/collection.js" defer></script>
+  <script src="./js/spotify.js" defer></script>
+  <script src="./js/dashboard.js" defer></script>
+  <script src="./js/navigation.js" defer></script>
+  <script src="./js/comments.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
