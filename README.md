@@ -13,6 +13,7 @@ Website arsip koleksi K-Pop berbasis web statis (**HTML5, CSS3, ES6+ JavaScript,
 - **Auto Lirik Multi-Sumber** — Sistem pencarian lirik berlapis (`lrclib.net` exact match → `lrclib.net` search terfilter → `api.lyrics.ovh` fallback) dan opsi **Tempel Lirik Manual** dengan konversi otomatis Hangul ke romanisasi Latin (Hangul dalam tanda kurung). Lirik hanya mulai berjalan real-time ketika tombol **Play** ditekan.
 - **Jadwal Konser 2027 (Swipeable)** — Carousel jadwal konser horizontal yang ringkas untuk perangkat mobile, hanya memuat jadwal resmi yang sudah diumumkan.
 - **Tautan Sosial Media Resmi** — Ikon SVG bersih menuju kanal resmi member/grup (Instagram, Weverse, TikTok, X).
+- **Albums & Releases** — Katalog album resmi lengkap dengan cover, tahun rilis, dan tautan Spotify.
 - **Pencarian Global & Komentar Publik** — Pencarian cepat grup/member/album serta halaman komentar terbuka untuk pengunjung.
 - **Mode Publik vs Pemilik (`OWNER`)** — Pengunjung hanya dapat menjelajahi arsip dan berkomentar, sedangkan pengelolaan data koleksi dilindungi melalui autentikasi Supabase dan kebijakan Row Level Security (RLS).
 - **Optimasi SEO & Clean URLs** — Routing bersih tanpa tanda `#` (`/group/<nama-grup>`) didukung rewrite Vercel (`/group/:path*`), revalidasi cache otomatis (`must-revalidate`), metadata Open Graph, Twitter Card, JSON-LD structured data, `robots.txt`, dan `sitemap.xml`.
