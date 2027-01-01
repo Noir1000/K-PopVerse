@@ -79,7 +79,11 @@
         <h1>K-POP, <em>MY WAY.</em></h1>
         <div class="made-by-rey">Made By Rey</div>
         <div class="just-new-hobby">Just New Hobby</div>
-        <div class="hero-meta"><span>8 GROUPS</span><i></i><span>46 MEMBERS</span><i></i><span>BINDER S–SSS+</span></div>
+        <a class="hero-ig-link" href="https://www.instagram.com/reyvyp/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Rey @reyvyp">
+          <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+          <span>@reyvyp</span>
+        </a>
+
         <div class="hero-actions">
           <button class="btn" id="randomBtn" type="button">Kejutkan Saya ↗</button>
           <button class="btn secondary" type="button" onclick="document.getElementById('directory').scrollIntoView({behavior:'smooth'})">Jelajahi grup ↓</button>
@@ -109,7 +113,7 @@
             <span id="vinylStatus">TAP TO PLAY · DITTO</span>
           </div>
         </div>
-        <audio id="lobbyAudio" src="./assets/audio/ditto.mp3" loop preload="metadata"></audio>
+        <audio id="lobbyAudio" src="./assets/audio/ditto.mp3" loop preload="auto" playsinline></audio>
       </section>
 
       <section id="directory">
@@ -128,13 +132,7 @@
           <button class="filter" data-filter="Gen 5" type="button">Gen 5</button>
         </div>
         <div class="grid" id="groupGrid"></div>
-        <div class="lobby-contact-bar">
-          <span class="note-inline">Independent fan archive</span>
-          <a class="contact-ig-link" href="https://www.instagram.com/reyvyp/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Rey @reyvyp">
-            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
-            <span>@reyvyp</span>
-          </a>
-        </div>
+        <p class="note">Independent fan archive.</p>
       </section>
     </div>
   </main>
