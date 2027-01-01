@@ -737,7 +737,7 @@ window.KPOPVERSE_COLLECTION = (function () {
       <div class="pc-viewer-card">
         <div class="pc-viewer-image-wrap tier-${tierSlug(card.frameStyle)}" data-group-theme="${escapeHtml(groupIdByName(card.group))}">
           <div class="pc-viewer-tier-head">
-            <img class="tcg-group-logo" src="/assets/icons/logos/${escapeHtml(groupIdByName(card.group))}.svg" alt="${escapeHtml(card.group || '')}" />
+            <img class="tcg-group-logo" src="./assets/icons/logos/${escapeHtml(groupIdByName(card.group))}.svg" alt="${escapeHtml(card.group || '')}" />
             <span class="tcg-rarity rarity-${tierSlug(card.frameStyle)}">${escapeHtml(normTier(card.frameStyle))}</span>
           </div>
           ${card.photoUrl ? `<img src="${escapeHtml(card.photoUrl)}" alt="${escapeHtml(card.name)}" />` : ''}
