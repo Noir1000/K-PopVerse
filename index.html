@@ -43,14 +43,14 @@
     ]
   }
   </script>
-  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
-  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
-  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
-  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
   <title>KPOPVERSE ARCHIVE — Your K-Pop Universe</title>
-  <link rel="stylesheet" href="./css/style.css">
-  <link rel="stylesheet" href="./css/responsive.css">
-  <link rel="stylesheet" href="./css/animation.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/animation.css">
 </head>
 <body>
   <header class="top">
@@ -67,14 +67,14 @@
         <span class="hero-orb orb-1" aria-hidden="true"></span>
         <span class="hero-orb orb-2" aria-hidden="true"></span>
         <div class="hero-logo-rotator" id="heroLogoRotator" aria-hidden="true">
-          <img class="hero-logo-slide active" src="./assets/icons/logos/lesserafim.svg" alt="">
-          <img class="hero-logo-slide" src="./assets/icons/logos/illit.svg" alt="">
-          <img class="hero-logo-slide" src="./assets/icons/logos/newjeans.svg" alt="">
-          <img class="hero-logo-slide" src="./assets/icons/logos/babymonster.svg" alt="">
-          <img class="hero-logo-slide" src="./assets/icons/logos/aespa.svg" alt="">
-          <img class="hero-logo-slide" src="./assets/icons/logos/twice.svg" alt="">
-          <img class="hero-logo-slide" src="./assets/icons/logos/ive.svg" alt="">
-          <img class="hero-logo-slide" src="./assets/icons/logos/itzy.svg" alt="">
+          <img class="hero-logo-slide active" src="/assets/icons/logos/lesserafim.svg" alt="">
+          <img class="hero-logo-slide" src="/assets/icons/logos/illit.svg" alt="">
+          <img class="hero-logo-slide" src="/assets/icons/logos/newjeans.svg" alt="">
+          <img class="hero-logo-slide" src="/assets/icons/logos/babymonster.svg" alt="">
+          <img class="hero-logo-slide" src="/assets/icons/logos/aespa.svg" alt="">
+          <img class="hero-logo-slide" src="/assets/icons/logos/twice.svg" alt="">
+          <img class="hero-logo-slide" src="/assets/icons/logos/ive.svg" alt="">
+          <img class="hero-logo-slide" src="/assets/icons/logos/itzy.svg" alt="">
         </div>
         <h1>K-POP, <em>MY WAY.</em></h1>
         <div class="made-by-rey">Made By Rey</div>
@@ -105,7 +105,7 @@
         </div>
         <div class="vinyl-stage">
           <button class="vinyl vinyl-btn" id="vinylDisc" type="button" aria-label="Putar atau jeda lagu NewJeans Ditto">
-            <img class="vinyl-cover" src="./assets/images/albums/newjeans_omg.jpg" alt="NewJeans Ditto cover">
+            <img class="vinyl-cover" src="/assets/images/albums/newjeans_omg.jpg" alt="NewJeans Ditto cover">
             <span class="vinyl-center-hole" aria-hidden="true"></span>
           </button>
           <div class="vinyl-caption">
@@ -113,7 +113,7 @@
             <span id="vinylStatus">TAP TO PLAY · DITTO</span>
           </div>
         </div>
-        <audio id="lobbyAudio" src="./assets/audio/ditto.mp3" loop preload="auto" playsinline></audio>
+        <audio id="lobbyAudio" src="/assets/audio/ditto.mp3" loop preload="auto" playsinline></audio>
       </section>
 
       <section id="directory">
@@ -140,7 +140,7 @@
   <main id="groupPage" class="page">
     <div class="wrap">
       <section class="group-hero" id="groupHero">
-        <img id="groupHeroImg" class="group-hero-img" src="./assets/images/groups/lesserafim.jpg" alt="" />
+        <img id="groupHeroImg" class="group-hero-img" src="/assets/images/groups/lesserafim.jpg" alt="" />
         <div class="group-hero-scrim" aria-hidden="true"></div>
         <a class="back" href="#lobby" onclick="KPOPVERSE_NAV.showLobby();return false">← BACK TO LOBBY</a>
         <div class="eyebrow">GROUP PROFILE / PERSONAL ARCHIVE</div>
@@ -214,10 +214,23 @@
             <span>Daftar album resmi, tipe rilisan, tahun, dan tautan Spotify.</span>
             <em>EXPLORE RELEASES ↗</em>
           </article>
-          <article class="archive-link" role="button" tabindex="0" onclick="KPOPVERSE_COLLECTION.openCollection('photocard')" onkeydown="if(event.key==='Enter')KPOPVERSE_COLLECTION.openCollection('photocard')">
-            <b>Photocards &amp; Binder</b>
-            <span>Binder 3×3 yang bisa di-swipe kiri/kanan. Ketuk slot kosong untuk upload foto.</span>
-            <em>OPEN BINDER ↗</em>
+          <article class="archive-link binder-featured-card" role="button" tabindex="0" onclick="KPOPVERSE_COLLECTION.openCollection('photocard')" onkeydown="if(event.key==='Enter')KPOPVERSE_COLLECTION.openCollection('photocard')">
+            <div class="binder-emblem" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect x="14" y="6" width="40" height="52" rx="8" fill="rgba(18,18,28,0.9)" stroke="currentColor" stroke-width="2.5"/>
+                <rect x="22" y="13" width="24" height="30" rx="4" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M34 19l2.4 5.2L42 26l-5.6 1.8L34 33l-2.4-5.2L26 26l5.6-1.8L34 19z" fill="currentColor"/>
+                <circle cx="14" cy="18" r="3.2" fill="#090a0f" stroke="currentColor" stroke-width="2"/>
+                <circle cx="14" cy="32" r="3.2" fill="#090a0f" stroke="currentColor" stroke-width="2"/>
+                <circle cx="14" cy="46" r="3.2" fill="#090a0f" stroke="currentColor" stroke-width="2"/>
+                <line x1="25" y1="50" x2="43" y2="50" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="binder-card-copy">
+              <b>Photocards &amp; Binder</b>
+              <span>Binder eksklusif 3×3 terpisah per grup dengan border metallic S–SSS+.</span>
+              <em>BUKA BINDER ↗</em>
+            </div>
           </article>
           <article class="archive-link" role="button" tabindex="0" onclick="KPOPVERSE_COLLECTION.openCollection('merch')" onkeydown="if(event.key==='Enter')KPOPVERSE_COLLECTION.openCollection('merch')">
             <b>Albums, Merch &amp; Wishlist</b>
@@ -497,7 +510,7 @@
 
       <div class="lyrics-scroll-area" id="lyricsScrollArea">
         <div class="lyrics-header">
-          <img id="lyricsCoverImg" class="lyrics-cover" src="./assets/images/groups/newjeans.jpg" alt="Album cover">
+          <img id="lyricsCoverImg" class="lyrics-cover" src="/assets/images/groups/newjeans.jpg" alt="Album cover">
           <div class="lyrics-meta">
             <h2 id="lyricsSongTitle">AUTO LIRIK</h2>
             <p id="lyricsArtistName">TEMPEL LINK SPOTIFY ATAU PILIH GRUP</p>
@@ -543,15 +556,15 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./js/supabase.js" defer></script>
-  <script src="./js/groups.js" defer></script>
-  <script src="./js/members.js" defer></script>
-  <script src="./js/collection.js" defer></script>
-  <script src="./js/spotify.js" defer></script>
-  <script src="./js/dashboard.js" defer></script>
-  <script src="./js/navigation.js" defer></script>
-  <script src="./js/comments.js" defer></script>
-  <script src="./js/lyrics.js" defer></script>
-  <script src="./js/app.js" defer></script>
+  <script src="/js/supabase.js" defer></script>
+  <script src="/js/groups.js" defer></script>
+  <script src="/js/members.js" defer></script>
+  <script src="/js/collection.js" defer></script>
+  <script src="/js/spotify.js" defer></script>
+  <script src="/js/dashboard.js" defer></script>
+  <script src="/js/navigation.js" defer></script>
+  <script src="/js/comments.js" defer></script>
+  <script src="/js/lyrics.js" defer></script>
+  <script src="/js/app.js" defer></script>
 </body>
 </html>
