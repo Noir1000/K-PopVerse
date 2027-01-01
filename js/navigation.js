@@ -10,16 +10,62 @@ window.KPOPVERSE_NAV = (function () {
     return currentGroupId;
   }
 
+  function setBottomNavActive(tab) {
+    document.querySelectorAll('#bottomNav .bnav-item').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.bnav === tab);
+    });
+  }
+
+  function goDirectory() {
+    showLobby(true);
+    setBottomNavActive('groups');
+    setTimeout(() => {
+      document.getElementById('directory')?.scrollIntoView({ behavior: 'smooth' });
+    }, 60);
+  }
+
   function showLobby(pushHash) {
     const lobby = document.getElementById('lobby');
     const groupPage = document.getElementById('groupPage');
     if (groupPage) groupPage.classList.remove('show');
     if (window.KPOPVERSE_SPOTIFY && window.KPOPVERSE_SPOTIFY.clearGroupTrack) window.KPOPVERSE_SPOTIFY.clearGroupTrack();
     if (lobby) lobby.classList.add('show');
-    if (pushHash !== false && location.hash !== '#lobby') {
-      history.replaceState(null, '', '#lobby');
+    if (pushHash !== false && location.hash) {
+      try {
+        if ((location.protocol === 'http:' || location.protocol === 'https:') && window.history && typeof window.history.replaceState === 'function') {
+          window.history.replaceState(null, '', location.pathname + location.search);
+        } else {
+          location.hash = '';
+        }
+      } catch (_err) {
+        try { location.hash = ''; } catch (__e) {}
+      }
     }
+    if (document.body) document.body.dataset.activeGroup = '';
+    setBottomNavActive('lobby');
     window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function renderConcerts2027(g) {
+    const box = document.getElementById('groupConcertList');
+    const cnt = document.getElementById('concertCount');
+    if (!box) return;
+    const list = (g && Array.isArray(g.concerts2027)) ? g.concerts2027 : [];
+    if (cnt) cnt.textContent = list.length ? (list.length > 1 ? `${list.length} JADWAL · GESER →` : '1 JADWAL 2027') : 'BELUM DIUMUMKAN';
+    if (!list.length) {
+      box.innerHTML = `<div class="concert-empty">Belum ada jadwal konser solo 2027 resmi yang diumumkan untuk ${escapeHtml(g.name)} per Januari 2027.</div>`;
+      return;
+    }
+    box.innerHTML = list.map((c) => `
+      <article class="concert-card">
+        <div class="concert-date">${escapeHtml(c.date)}</div>
+        <div class="concert-info">
+          <strong>${escapeHtml(c.city)}</strong>
+          <span>${escapeHtml(c.venue)}</span>
+        </div>
+        <span class="concert-tour-badge">${escapeHtml(c.tour)}</span>
+      </article>
+    `).join('');
   }
 
   function openGroup(id, pushHash) {
@@ -29,6 +75,7 @@ window.KPOPVERSE_NAV = (function () {
       return;
     }
     currentGroupId = g.id;
+    if (document.body) document.body.dataset.activeGroup = g.id;
 
     document.getElementById('groupName').textContent = g.name;
     document.getElementById('groupAgency').textContent = g.agency;
@@ -51,6 +98,7 @@ window.KPOPVERSE_NAV = (function () {
 
     // Render seluruh foto member terverifikasi melalui satu jalur tunggal
     window.KPOPVERSE_MEMBERS_UI.renderMemberGrid(g);
+    renderConcerts2027(g);
     if (window.KPOPVERSE_SPOTIFY && window.KPOPVERSE_SPOTIFY.loadGroupTrack) window.KPOPVERSE_SPOTIFY.loadGroupTrack(g);
 
     if (pushHash !== false && location.hash !== `#group/${g.id}`) {
@@ -221,5 +269,5 @@ window.KPOPVERSE_NAV = (function () {
     handleHash();
   }
 
-  return { init, openGroup, showLobby, openSearch, closeSearch, getCurrentGroupId };
+  return { init, openGroup, showLobby, goDirectory, setBottomNavActive, openSearch, closeSearch, getCurrentGroupId };
 })();

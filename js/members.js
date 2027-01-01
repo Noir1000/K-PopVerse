@@ -155,6 +155,135 @@ window.KPOPVERSE_MEMBERS_UI = (function () {
     }
   }
 
+  const MEMBER_SOCIALS = {
+    lesserafim: {
+      default: [
+        { label: 'Weverse', url: 'https://weverse.io/lesserafim', type: 'weverse' },
+        { label: 'TikTok', url: 'https://www.tiktok.com/@le_sserafim', type: 'tiktok' }
+      ],
+      ig: {
+        'Kim Chaewon': 'https://www.instagram.com/_chaechae_1/',
+        'Chaewon': 'https://www.instagram.com/_chaechae_1/',
+        'Sakura': 'https://www.instagram.com/39saku_chan/',
+        'Huh Yunjin': 'https://www.instagram.com/jenaissante/',
+        'Yunjin': 'https://www.instagram.com/jenaissante/',
+        'Kazuha': 'https://www.instagram.com/zuhazana/',
+        'Hong Eunchae': 'https://www.instagram.com/hhh.e_c.v/',
+        'Eunchae': 'https://www.instagram.com/hhh.e_c.v/'
+      }
+    },
+    aespa: {
+      default: [
+        { label: 'TikTok', url: 'https://www.tiktok.com/@aespa_official', type: 'tiktok' },
+        { label: 'X', url: 'https://x.com/aespa_official', type: 'x' }
+      ],
+      ig: {
+        'Karina': 'https://www.instagram.com/katarinabluu/',
+        'Giselle': 'https://www.instagram.com/aerichandesu/',
+        'Winter': 'https://www.instagram.com/lm__winter/',
+        'Ningning': 'https://www.instagram.com/imnotningning/'
+      }
+    },
+    twice: {
+      default: [
+        { label: 'TikTok', url: 'https://www.tiktok.com/@twice_tiktok_official', type: 'tiktok' },
+        { label: 'X', url: 'https://x.com/JYPETWICE', type: 'x' }
+      ],
+      ig: {
+        'Nayeon': 'https://www.instagram.com/nayeonyny/',
+        'Jeongyeon': 'https://www.instagram.com/jy_piece/',
+        'Momo': 'https://www.instagram.com/momo/',
+        'Sana': 'https://www.instagram.com/m.by__sana/',
+        'Jihyo': 'https://www.instagram.com/_zyozyo/',
+        'Mina': 'https://www.instagram.com/mina_sr_my/',
+        'Dahyun': 'https://www.instagram.com/dahhyunnee/',
+        'Chaeyoung': 'https://www.instagram.com/chaeyo.0/',
+        'Tzuyu': 'https://www.instagram.com/thinkaboutzu/'
+      }
+    },
+    ive: {
+      default: [
+        { label: 'TikTok', url: 'https://www.tiktok.com/@ive.official', type: 'tiktok' },
+        { label: 'X', url: 'https://x.com/IVE_twt', type: 'x' }
+      ],
+      ig: {
+        'An Yujin': 'https://www.instagram.com/_yujin_an/',
+        'Yujin': 'https://www.instagram.com/_yujin_an/',
+        'Gaeul': 'https://www.instagram.com/fallingin__fall/',
+        'Rei': 'https://www.instagram.com/reinyourheart/',
+        'Jang Wonyoung': 'https://www.instagram.com/for_everyoung10/',
+        'Wonyoung': 'https://www.instagram.com/for_everyoung10/',
+        'Liz': 'https://www.instagram.com/liz.yeyo/',
+        'Leeseo': 'https://www.instagram.com/eeseooes/'
+      }
+    },
+    itzy: {
+      default: [
+        { label: 'TikTok', url: 'https://www.tiktok.com/@itzyofficial', type: 'tiktok' },
+        { label: 'X', url: 'https://x.com/ITZYofficial', type: 'x' }
+      ],
+      ig: {
+        'Yeji': 'https://www.instagram.com/yezyizhere/',
+        'Lia': 'https://www.instagram.com/lia_loves___/',
+        'Ryujin': 'https://www.instagram.com/iamfinethankyouandryu/',
+        'Chaeryeong': 'https://www.instagram.com/chaerrry0/',
+        'Yuna': 'https://www.instagram.com/igotyuandme/'
+      }
+    },
+    illit: {
+      default: [
+        { label: 'Instagram', url: 'https://www.instagram.com/illit_official/', type: 'ig' },
+        { label: 'Weverse', url: 'https://weverse.io/illit', type: 'weverse' },
+        { label: 'TikTok', url: 'https://www.tiktok.com/@illit_official', type: 'tiktok' }
+      ],
+      ig: {}
+    },
+    newjeans: {
+      default: [
+        { label: 'Instagram', url: 'https://www.instagram.com/newjeans_official/', type: 'ig' },
+        { label: 'TikTok', url: 'https://www.tiktok.com/@newjeans_official', type: 'tiktok' },
+        { label: 'X', url: 'https://x.com/NewJeans_ADOR', type: 'x' }
+      ],
+      ig: {}
+    },
+    babymonster: {
+      default: [
+        { label: 'Instagram', url: 'https://www.instagram.com/babymonster_ygofficial/', type: 'ig' },
+        { label: 'Weverse', url: 'https://weverse.io/babymonster', type: 'weverse' },
+        { label: 'TikTok', url: 'https://www.tiktok.com/@babymonster_yg_tiktok', type: 'tiktok' }
+      ],
+      ig: {}
+    }
+  };
+
+  function getSocialIcon(type) {
+    if (type === 'ig') {
+      return '<svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>';
+    }
+    if (type === 'tiktok') {
+      return '<svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v9.5a3.5 3.5 0 1 1-2.6-3.38V7.1a6.5 6.5 0 1 0 5.6 6.44V9.3c1.12.78 2.46 1.24 3.9 1.28V7.55c-2.06-.09-3.78-1.56-4.18-3.55H14z" fill="currentColor"/></svg>';
+    }
+    if (type === 'x') {
+      return '<svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 3H21l-6.02 6.88L22 21h-5.5l-4.3-5.63L7.28 21H4.5l6.44-7.36L4 3h5.64l3.88 5.14L18.24 3zm-.97 16.36h1.53L8.82 4.56H7.18l10.09 14.8z" fill="currentColor"/></svg>';
+    }
+    if (type === 'weverse') {
+      return '<svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l3.6 11h2.7L12 9.4l2.7 8.1h2.7L21 6.5h-2.8l-2.1 7.2L13.6 6.5h-3.2L7.9 13.7 5.8 6.5H3z" fill="currentColor"/></svg>';
+    }
+    return '';
+  }
+
+  function getSocialLinks(groupId, memberName) {
+    const cfg = MEMBER_SOCIALS[groupId];
+    if (!cfg) return [];
+    const list = [];
+    const igUrl = cfg.ig && cfg.ig[memberName];
+    if (igUrl) list.push({ label: 'Instagram', url: igUrl, type: 'ig' });
+    (cfg.default || []).forEach((s) => {
+      if (list.length < 3) list.push(s);
+    });
+    return list.slice(0, 3);
+  }
+
   function openMemberDetail(groupId, memberName) {
     const group = window.KPOPVERSE_GROUPS.find((g) => g.id === groupId);
     const members = window.KPOPVERSE_MEMBERS[groupId] || [];
@@ -189,6 +318,11 @@ window.KPOPVERSE_MEMBERS_UI = (function () {
             <small class="eyebrow" style="display:block;margin-bottom:6px">BIOGRAFI SINGKAT</small>
             <p>${escapeHtml(member.bio)}</p>
           </div>` : ''}
+                    <div class="member-socials">
+            ${getSocialLinks(groupId, member.name).map((s) => `
+              <a class="social-pill social-${s.type}" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${getSocialIcon(s.type)}<span>${escapeHtml(s.label)}</span></a>
+            `).join('')}
+          </div>
           <p class="detail-note">${escapeHtml(member.note)}</p>
         </div>
       </div>
