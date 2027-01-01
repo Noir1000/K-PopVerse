@@ -40,6 +40,7 @@ window.KPOPVERSE_NAV = (function () {
         el.setAttribute('aria-hidden', 'true');
       });
       document.body.style.overflow = '';
+      document.body.classList.remove('hide-bnav');
     }
   }
 
@@ -50,11 +51,13 @@ window.KPOPVERSE_NAV = (function () {
     if (groupPage) groupPage.classList.remove('show');
     if (window.KPOPVERSE_SPOTIFY && window.KPOPVERSE_SPOTIFY.clearGroupTrack) window.KPOPVERSE_SPOTIFY.clearGroupTrack();
     if (lobby) lobby.classList.add('show');
-    if (pushHash !== false && location.hash) {
+    if (pushHash !== false) {
       try {
-        if ((location.protocol === 'http:' || location.protocol === 'https:') && window.history && typeof window.history.replaceState === 'function') {
-          window.history.replaceState(null, '', location.pathname + location.search);
-        } else {
+        if (location.protocol === 'http:' || location.protocol === 'https:') {
+          if (location.pathname !== '/' || location.hash) {
+            window.history.pushState(null, '', '/');
+          }
+        } else if (location.hash) {
           location.hash = '';
         }
       } catch (_err) {
@@ -122,8 +125,19 @@ window.KPOPVERSE_NAV = (function () {
     renderConcerts2027(g);
     if (window.KPOPVERSE_SPOTIFY && window.KPOPVERSE_SPOTIFY.loadGroupTrack) window.KPOPVERSE_SPOTIFY.loadGroupTrack(g);
 
-    if (pushHash !== false && location.hash !== `#group/${g.id}`) {
-      location.hash = `group/${g.id}`;
+    if (pushHash !== false) {
+      try {
+        if (location.protocol === 'http:' || location.protocol === 'https:') {
+          const targetPath = `/group/${g.id}`;
+          if (location.pathname !== targetPath || location.hash) {
+            window.history.pushState({ groupId: g.id }, '', targetPath);
+          }
+        } else if (location.hash !== `#group/${g.id}`) {
+          location.hash = `group/${g.id}`;
+        }
+      } catch (_err) {
+        try { location.hash = `group/${g.id}`; } catch (__e) {}
+      }
     }
 
     document.getElementById('lobby').classList.remove('show');
@@ -132,12 +146,19 @@ window.KPOPVERSE_NAV = (function () {
   }
 
   function handleHash() {
+    const path = location.pathname || '';
+    const pathMatch = path.match(/^\/group\/([a-z0-9_-]+)\/?$/i);
+    if (pathMatch && pathMatch[1]) {
+      openGroup(pathMatch[1].toLowerCase(), false);
+      return;
+    }
     const h = location.hash || '';
     if (h.startsWith('#group/')) {
-      openGroup(h.slice(7), false);
-    } else {
-      showLobby(false);
+      const gid = h.slice(7).toLowerCase();
+      openGroup(gid, true);
+      return;
     }
+    showLobby(false);
   }
 
   function openSearch() {
@@ -268,6 +289,7 @@ window.KPOPVERSE_NAV = (function () {
 
   function init() {
     window.addEventListener('hashchange', handleHash);
+    window.addEventListener('popstate', handleHash);
     document.getElementById('searchOpenBtn')?.addEventListener('click', openSearch);
     document.getElementById('globalSearchInput')?.addEventListener('input', (e) => {
       renderSearchResults(e.target.value);

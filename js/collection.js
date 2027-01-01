@@ -244,6 +244,73 @@ window.KPOPVERSE_COLLECTION = (function () {
     }
   }
 
+  const TIER_MAP = {
+    standard: 'S', S: 'S',
+    holo: 'SS', SS: 'SS',
+    gold: 'SSS', SSS: 'SSS',
+    prism: 'SSS+', 'SSS+': 'SSS+'
+  };
+  function normTier(val) {
+    return TIER_MAP[val] || 'SS';
+  }
+  function tierSlug(val) {
+    const t = normTier(val);
+    return t === 'SSS+' ? 'sssp' : t.toLowerCase();
+  }
+  function groupIdByName(name) {
+    const g = (window.KPOPVERSE_GROUPS || []).find((x) => x.name.toLowerCase() === String(name || '').toLowerCase());
+    return g ? g.id : 'lesserafim';
+  }
+
+  function tierScore(style) {
+    const t = normTier(style);
+    if (t === 'SSS+') return '120';
+    if (t === 'SSS') return '100';
+    if (t === 'SS') return '90';
+    return '80';
+  }
+
+  function buildMechaFrameSvg(tierLabel, scoreText, slug) {
+    const uid = `mf_${slug}_${Math.random().toString(36).slice(2, 7)}`;
+    return `
+      <svg class="tcg-mecha-svg" viewBox="0 0 200 280" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="${uid}_metal" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+            <stop offset="28%" stop-color="var(--grp-accent, #cbd5e1)"/>
+            <stop offset="55%" stop-color="#1e222b"/>
+            <stop offset="78%" stop-color="var(--grp-accent-2, #94a3b8)"/>
+            <stop offset="100%" stop-color="#f8fafc" stop-opacity="0.95"/>
+          </linearGradient>
+        </defs>
+        <!-- Outer chamfered metallic rail -->
+        <polygon points="14,3 186,3 197,14 197,266 186,277 14,277 3,266 3,14"
+          fill="none" stroke="url(#${uid}_metal)" stroke-width="5.5"/>
+        <!-- Inner obsidian rail -->
+        <polygon points="19,10 181,10 190,19 190,261 181,270 19,270 10,261 10,19"
+          fill="none" stroke="#090a0f" stroke-width="4.5"/>
+        <!-- Crisp inner hairline accent -->
+        <polygon points="22,14 178,14 186,22 186,258 178,266 22,266 14,258 14,22"
+          fill="none" stroke="var(--grp-accent, #e2e8f0)" stroke-opacity="0.65" stroke-width="1.2"/>
+        <!-- Top-left angular rank shield -->
+        <polygon points="4,4 86,4 68,36 4,36" fill="#090a0f" stroke="url(#${uid}_metal)" stroke-width="2.2"/>
+        <!-- Top-right angular power badge -->
+        <polygon points="134,4 196,4 196,29 144,29" fill="#090a0f" stroke="url(#${uid}_metal)" stroke-width="2.2"/>
+        <!-- Bottom angular corner armor plates -->
+        <polygon points="4,244 26,276 4,276" fill="#090a0f" stroke="url(#${uid}_metal)" stroke-width="2"/>
+        <polygon points="196,244 174,276 196,276" fill="#090a0f" stroke="url(#${uid}_metal)" stroke-width="2"/>
+        <!-- Side 4-point diamond stars -->
+        <path d="M10 112 L13.5 122 L17 112 L13.5 102 Z" fill="#0b0c12" stroke="#f8fafc" stroke-width="1.2"/>
+        <path d="M183 112 L186.5 122 L190 112 L186.5 102 Z" fill="#0b0c12" stroke="#f8fafc" stroke-width="1.2"/>
+      </svg>
+      <div class="tcg-rank-shield">
+        <span class="tcg-tier-kicker">TIER</span>
+        <strong class="tcg-tier-val">${escapeHtml(tierLabel)} <i>✦</i></strong>
+      </div>
+      <div class="tcg-score-badge">✦ ${escapeHtml(scoreText)}</div>
+    `;
+  }
+
   function openCollection(newMode) {
     mode = newMode || 'photocard';
     statusFilter = 'All';
@@ -251,14 +318,17 @@ window.KPOPVERSE_COLLECTION = (function () {
 
     const gid = (window.KPOPVERSE_NAV && window.KPOPVERSE_NAV.getCurrentGroupId()) || 'lesserafim';
     const group = window.KPOPVERSE_GROUPS.find((g) => g.id === gid) || window.KPOPVERSE_GROUPS[0];
-    selectedGroupFilter = 'all';
+    selectedGroupFilter = group ? group.name : 'all';
 
     fillGroupSelects();
     const isOwner = window.KPOPVERSE_SB && window.KPOPVERSE_SB.isOwner();
 
-    document.getElementById('collectionEyebrow').textContent = `${group.name} / PERSONAL ARCHIVE`;
+    const overlayEl = document.getElementById('collectionOverlay');
+    if (overlayEl) overlayEl.dataset.groupTheme = group.id;
+    document.body.classList.add('hide-bnav');
+    document.getElementById('collectionEyebrow').textContent = `${group.name} / BINDER EKSKLUSIF`;
     document.getElementById('collectionTitle').textContent =
-      mode === 'photocard' ? 'Photocard Binder' : 'Albums, Merch & Wishlist';
+      mode === 'photocard' ? `${group.name} Binder` : `${group.name} Merch & Album`;
     document.getElementById('collectionSubtitle').textContent =
       mode === 'photocard'
         ? 'Geser kiri/kanan untuk membalik halaman binder 9-slot.'
@@ -296,6 +366,7 @@ window.KPOPVERSE_COLLECTION = (function () {
     overlay.classList.remove('open');
     overlay.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    document.body.classList.remove('hide-bnav');
   }
 
   function setStatusFilter(f) {
@@ -353,17 +424,17 @@ window.KPOPVERSE_COLLECTION = (function () {
       for (let s = 0; s < SLOTS_PER_PAGE; s++) {
         const card = slotMap[`${p}_${s}`];
         if (card) {
-          const frameCls = 'tcg-' + (card.frameStyle || 'holo');
-          const rarityTag = { standard: 'STD', holo: 'HOLO', gold: 'VMAX', prism: 'PRISM' }[card.frameStyle || 'holo'] || 'HOLO';
+          const tierLabel = normTier(card.frameStyle);
+          const tSlug = tierSlug(card.frameStyle);
+          const frameCls = 'tier-' + tSlug;
+          const gidCard = groupIdByName(card.group);
+          const scoreTxt = tierScore(card.frameStyle);
           slotsHtml += `
-            <button class="binder-slot filled ${frameCls}" type="button"
+            <button class="binder-slot filled mecha-card ${frameCls}" type="button"
               data-card-id="${escapeHtml(card.id)}"
+              data-group-theme="${escapeHtml(gidCard)}"
               aria-label="Lihat ${escapeHtml(card.name)}">
-              <div class="tcg-top">
-                <span class="tcg-group">${escapeHtml((card.group || '').slice(0, 10))}</span>
-                <span class="tcg-rarity">${rarityTag}</span>
-              </div>
-              <div class="tcg-art">
+              <div class="tcg-art mecha-art">
                 ${card.photoUrl
                   ? `<img src="${escapeHtml(card.photoUrl)}" alt="${escapeHtml(card.name)}" loading="lazy" />`
                   : `<div class="slot-no-photo"><span>${escapeHtml(card.name)}</span></div>`
@@ -371,7 +442,9 @@ window.KPOPVERSE_COLLECTION = (function () {
                 <span class="slot-gloss" aria-hidden="true"></span>
                 <i class="slot-status-dot ${card.status.toLowerCase()}" title="${escapeHtml(card.status)}"></i>
               </div>
-              <div class="tcg-bottom">
+              ${buildMechaFrameSvg(tierLabel, scoreTxt, tSlug)}
+              <div class="tcg-bottom mecha-bottom">
+                <img class="tcg-group-logo-mini" src="/assets/icons/logos/${escapeHtml(gidCard)}.svg" alt="" loading="lazy" />
                 <strong>${escapeHtml(card.member || card.name)}</strong>
               </div>
             </button>
@@ -496,7 +569,7 @@ window.KPOPVERSE_COLLECTION = (function () {
     document.getElementById('slotPcType').value = existing ? (existing.pcType || '') : '';
     document.getElementById('slotCondition').value = existing ? (existing.condition || 'Mint') : 'Mint';
     const sf = document.getElementById('slotFrame');
-    if (sf) sf.value = existing ? (existing.frameStyle || 'holo') : 'holo';
+    if (sf) sf.value = existing ? normTier(existing.frameStyle) : 'SS';
     document.getElementById('slotPrice').value = priv ? (priv.price || '') : '';
     document.getElementById('slotNote').value = priv ? (priv.note || '') : '';
     document.getElementById('slotPublic').checked = existing ? existing.isPublic !== false : true;
@@ -608,7 +681,7 @@ window.KPOPVERSE_COLLECTION = (function () {
         era: document.getElementById('slotEra').value.trim(),
         pcType: document.getElementById('slotPcType').value.trim(),
         condition: document.getElementById('slotCondition').value,
-        frameStyle: (document.getElementById('slotFrame') && document.getElementById('slotFrame').value) || 'holo',
+        frameStyle: (document.getElementById('slotFrame') && document.getElementById('slotFrame').value) || 'SS',
         photoUrl,
         isPublic: document.getElementById('slotPublic').checked,
         binderPage: existing ? existing.binderPage : activeSlotContext.page,
@@ -662,7 +735,11 @@ window.KPOPVERSE_COLLECTION = (function () {
 
     body.innerHTML = `
       <div class="pc-viewer-card">
-        <div class="pc-viewer-image-wrap tcg-${escapeHtml(card.frameStyle || 'holo')}">
+        <div class="pc-viewer-image-wrap tier-${tierSlug(card.frameStyle)}" data-group-theme="${escapeHtml(groupIdByName(card.group))}">
+          <div class="pc-viewer-tier-head">
+            <img class="tcg-group-logo" src="./assets/icons/logos/${escapeHtml(groupIdByName(card.group))}.svg" alt="${escapeHtml(card.group || '')}" />
+            <span class="tcg-rarity rarity-${tierSlug(card.frameStyle)}">${escapeHtml(normTier(card.frameStyle))}</span>
+          </div>
           ${card.photoUrl ? `<img src="${escapeHtml(card.photoUrl)}" alt="${escapeHtml(card.name)}" />` : ''}
         </div>
         <div class="pc-viewer-info">
@@ -828,6 +905,17 @@ window.KPOPVERSE_COLLECTION = (function () {
     document.getElementById('collectionGroupFilter')?.addEventListener('change', (e) => {
       selectedGroupFilter = e.target.value;
       currentPage = 0;
+      const overlayEl = document.getElementById('collectionOverlay');
+      if (selectedGroupFilter === 'all') {
+        if (overlayEl) overlayEl.dataset.groupTheme = '';
+        document.getElementById('collectionEyebrow').textContent = 'SEMUA GRUP / PERSONAL ARCHIVE';
+        document.getElementById('collectionTitle').textContent = mode === 'photocard' ? 'All Photocard Binder' : 'All Albums & Merch';
+      } else {
+        const gObj = window.KPOPVERSE_GROUPS.find((x) => x.name === selectedGroupFilter);
+        if (overlayEl) overlayEl.dataset.groupTheme = gObj ? gObj.id : '';
+        document.getElementById('collectionEyebrow').textContent = `${selectedGroupFilter} / BINDER EKSKLUSIF`;
+        document.getElementById('collectionTitle').textContent = mode === 'photocard' ? `${selectedGroupFilter} Binder` : `${selectedGroupFilter} Merch & Album`;
+      }
       renderBinder();
     });
 

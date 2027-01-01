@@ -45,8 +45,16 @@ function initLobbyVinylAudio() {
   const hint = document.getElementById('vinylHint');
   if (!disc || !audio) return;
 
+  // Ensure root-absolute path on clean /group/:id routes so audio never 404s
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    const desiredSrc = '/assets/audio/ditto.mp3';
+    if (!audio.getAttribute('src') || audio.getAttribute('src').startsWith('./')) {
+      audio.setAttribute('src', desiredSrc);
+    }
+  }
   audio.preload = 'auto';
   audio.volume = 1.0;
+  audio.muted = false;
 
   const setPlayingUI = (playing) => {
     disc.classList.toggle('playing', playing);
@@ -68,9 +76,14 @@ function initLobbyVinylAudio() {
         await audio.play();
         setPlayingUI(true);
       } catch (err) {
-        const msg = audio.error
-          ? 'File assets/audio/ditto.mp3 belum ditemukan di server.'
-          : 'Browser menahan audio — ketuk sekali lagi atau cek volume HP.';
+        const code = audio.error ? audio.error.code : 0;
+        const msg = code === 4
+          ? 'Format/lokasi /assets/audio/ditto.mp3 belum siap. Coba kontrol audio di bawah.'
+          : (code === 2
+              ? 'Koneksi terputus saat memuat Ditto MP3.'
+              : 'Audio ditahan browser — gunakan tombol play di bawah piringan.');
+        audio.controls = true;
+        audio.classList.add('audio-fallback-visible');
         window.KPOPVERSE_UI.showToast(msg);
         setPlayingUI(false);
       }
