@@ -2551,3 +2551,643 @@ img {
   border-radius: 10px;
   display: block;
 }
+
+/* Preview/Full mode & -5s/+5s sync controls */
+.lyrics-sync-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0 4px;
+  flex-wrap: wrap;
+}
+
+.lyrics-mode-pills,
+.lyrics-nudge-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lyrics-mini-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cfcad8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.lyrics-mini-btn.active {
+  background: rgba(212, 166, 255, 0.24);
+  border-color: #d4a6ff;
+  color: #ffffff;
+}
+
+.lyrics-time-label {
+  font-size: 11px;
+  color: #a9a2b5;
+  font-variant-numeric: tabular-nums;
+}
+
+/* === MAJOR UPDATE: Header Clock, Floating Bottom Nav, Ditto Vinyl, S–SSS+ Borders, Social Pills === */
+
+body {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+}
+
+.header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.live-clock {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(248, 245, 251, 0.85);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Floating Glassmorphic Bottom Navigation Bar */
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 950;
+  width: min(94vw, 440px);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 7px 8px;
+  border-radius: 999px;
+  background: rgba(14, 13, 20, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 166, 255, 0.24);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+.bnav-item {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(248, 245, 251, 0.62);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 4px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.22s ease, background 0.22s ease, transform 0.18s ease;
+}
+
+.bnav-item svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.22s ease;
+}
+
+.bnav-item:active {
+  transform: scale(0.92);
+}
+
+.bnav-item.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(212, 166, 255, 0.3), rgba(138, 86, 224, 0.26));
+  box-shadow: 0 0 16px rgba(212, 166, 255, 0.25);
+}
+
+.bnav-item.active svg {
+  transform: translateY(-1px);
+}
+
+/* Minimalist Lobby & Interactive Ditto Vinyl Disc */
+.hero {
+  padding-top: clamp(44px, 8vh, 80px);
+  padding-bottom: clamp(28px, 5vh, 52px);
+}
+
+.soundtrack-minimal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 26px;
+}
+
+.soundtrack-minimal h2 {
+  margin: 4px 0 2px;
+  font-size: clamp(28px, 6vw, 44px);
+}
+
+.soundtrack-artist {
+  margin: 0 0 8px;
+  color: #d4a6ff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vinyl-btn {
+  position: relative;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.vinyl-btn:active {
+  transform: scale(0.95);
+}
+
+.vinyl-btn.playing {
+  box-shadow: 0 0 34px rgba(212, 166, 255, 0.45);
+}
+
+.vinyl-cover {
+  width: 48%;
+  height: 48%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+
+.vinyl-center-hole {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #0b0b0f;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .soundtrack-minimal {
+    flex-direction: column;
+    text-align: center;
+    padding: 22px 18px;
+  }
+}
+
+/* Tiered Photocard Borders: S, SS, SSS, SSS+ + Group Themes + Official Logo Stamp */
+.binder-slot.filled,
+.pc-viewer-image-wrap {
+  --grp-accent: #d4a6ff;
+  --grp-accent-2: #7a58d6;
+}
+
+[data-group-theme="lesserafim"] { --grp-accent: #d8a9ff; --grp-accent-2: #6c46b8; }
+[data-group-theme="illit"]      { --grp-accent: #f4a8c9; --grp-accent-2: #c95d94; }
+[data-group-theme="newjeans"]   { --grp-accent: #8fc1ff; --grp-accent-2: #3b6fd9; }
+[data-group-theme="babymonster"]{ --grp-accent: #ff8e7a; --grp-accent-2: #c93b2b; }
+[data-group-theme="aespa"]      { --grp-accent: #7bf0e5; --grp-accent-2: #1f8a96; }
+[data-group-theme="twice"]      { --grp-accent: #ffa8c5; --grp-accent-2: #ff8c52; }
+[data-group-theme="ive"]        { --grp-accent: #c9a0ff; --grp-accent-2: #ff6fb5; }
+[data-group-theme="itzy"]       { --grp-accent: #ff88be; --grp-accent-2: #8d42ff; }
+
+.tcg-group-logo {
+  height: 12px;
+  max-width: 58%;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
+
+.pc-viewer-tier-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px 8px;
+}
+
+.pc-viewer-tier-head .tcg-group-logo {
+  height: 18px;
+}
+
+.tier-s {
+  border: 2px solid color-mix(in srgb, var(--grp-accent) 70%, #2a2835) !important;
+  background: linear-gradient(160deg, #17151f, #0e0d13) !important;
+}
+
+.tier-ss {
+  border: 2px solid var(--grp-accent) !important;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--grp-accent) 26%, #14121b), color-mix(in srgb, var(--grp-accent-2) 22%, #0c0b10)) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--grp-accent) 28%, transparent);
+}
+
+.tier-sss {
+  border: 2px solid #ffd875 !important;
+  background: linear-gradient(135deg, #2a2210, color-mix(in srgb, var(--grp-accent) 32%, #191522), #2a200f) !important;
+  box-shadow: 0 0 16px rgba(255, 210, 95, 0.35), 0 0 26px color-mix(in srgb, var(--grp-accent) 24%, transparent);
+}
+
+.tier-sssp {
+  border: 2px solid #ffffff !important;
+  background: linear-gradient(125deg, var(--grp-accent), #ffdd85, var(--grp-accent-2), #7cf7ff, var(--grp-accent)) !important;
+  background-size: 300% 300% !important;
+  animation: ssspAura 4.5s ease infinite;
+  box-shadow: 0 0 20px color-mix(in srgb, var(--grp-accent) 55%, transparent), 0 0 32px rgba(124, 247, 255, 0.25);
+}
+
+@keyframes ssspAura {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.rarity-s { background: rgba(255,255,255,0.14); color: #f8f5fb; }
+.rarity-ss { background: color-mix(in srgb, var(--grp-accent) 32%, #000); color: #fff; }
+.rarity-sss { background: linear-gradient(90deg, #f5c542, #ffe394); color: #1b1404; font-weight: 900; }
+.rarity-sssp { background: linear-gradient(90deg, #fff, #e3b8ff, #7cf7ff); color: #120d1c; font-weight: 900; }
+
+/* Member Social Media Pills */
+.member-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 10px;
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: #f8f5fb;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.07);
+  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.social-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent, #d4a6ff);
+  background: rgba(212, 166, 255, 0.18);
+}
+
+.social-ig { border-color: rgba(240, 120, 180, 0.45); }
+.social-weverse { border-color: rgba(110, 235, 200, 0.45); }
+.social-tiktok { border-color: rgba(120, 220, 255, 0.45); }
+.social-x { border-color: rgba(220, 220, 235, 0.45); }
+
+/* === SMOOTH POLISH, DYNAMIC GROUP THEMES & NON-BOXY ORGANIC CURVES === */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  transition: background 0.55s ease;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% -10%, var(--theme-glow, rgba(168, 104, 240, 0.16)), transparent 65%),
+    var(--bg, #07070b);
+}
+
+/* Per-group full-site identity nuansa */
+body[data-active-group="lesserafim"] { --accent: #d8a9ff; --theme-glow: rgba(190, 135, 255, 0.24); }
+body[data-active-group="illit"]      { --accent: #f4a8c9; --theme-glow: rgba(244, 168, 201, 0.24); }
+body[data-active-group="newjeans"]   { --accent: #8fc1ff; --theme-glow: rgba(120, 175, 255, 0.24); }
+body[data-active-group="babymonster"]{ --accent: #ff9482; --theme-glow: rgba(255, 118, 98, 0.24); }
+body[data-active-group="aespa"]      { --accent: #7bf0e5; --theme-glow: rgba(88, 226, 214, 0.24); }
+body[data-active-group="twice"]      { --accent: #ffaac6; --theme-glow: rgba(255, 148, 180, 0.25); }
+body[data-active-group="ive"]        { --accent: #c9a0ff; --theme-glow: rgba(201, 150, 255, 0.26); }
+body[data-active-group="itzy"]       { --accent: #ff88be; --theme-glow: rgba(255, 116, 186, 0.25); }
+
+/* Apply smooth accent color shifts across key components */
+body[data-active-group] .bnav-item.active {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 34%, transparent), color-mix(in srgb, var(--accent) 16%, transparent));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 34%, transparent);
+}
+body[data-active-group] .bottom-nav {
+  border-color: color-mix(in srgb, var(--accent) 34%, rgba(255,255,255,0.12));
+}
+body[data-active-group] .eyebrow,
+body[data-active-group] .group-track-head small,
+body[data-active-group] .soundtrack-artist {
+  color: var(--accent);
+  transition: color 0.35s ease;
+}
+
+/* Soft organic rounded corners — remove rigid boxy feel */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+}
+
+.soundtrack,
+.soundtrack-minimal,
+.group-hero,
+.group-track-card,
+.modal-shell {
+  border-radius: 28px !important;
+  overflow: hidden;
+}
+
+.card,
+.archive-link,
+.member-card,
+.comment-card,
+.album-card {
+  border-radius: 22px !important;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.detail-fact,
+.member-fact {
+  border-radius: 18px !important;
+}
+
+.btn,
+.filter,
+.close-collection,
+.binder-nav-btn,
+.spotify-full-btn {
+  border-radius: 999px !important;
+}
+
+/* Subtle performance boost for long below-the-fold sections */
+#directory,
+.detail-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+/* Drifting Ambient Orbs in Lobby Hero (GPU transform only) */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(56px);
+  pointer-events: none;
+  opacity: 0.34;
+  z-index: 0;
+  will-change: transform;
+}
+
+.hero-orb.orb-1 {
+  width: 260px;
+  height: 260px;
+  top: -60px;
+  left: -40px;
+  background: radial-gradient(circle, rgba(212, 166, 255, 0.65), transparent 70%);
+  animation: orbFloat1 11s ease-in-out infinite alternate;
+}
+
+.hero-orb.orb-2 {
+  width: 240px;
+  height: 240px;
+  bottom: -60px;
+  right: -30px;
+  background: radial-gradient(circle, rgba(120, 175, 255, 0.55), transparent 70%);
+  animation: orbFloat2 13s ease-in-out infinite alternate;
+}
+
+@keyframes orbFloat1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(38px, 28px, 0) scale(1.12); }
+}
+
+@keyframes orbFloat2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-34px, -24px, 0) scale(1.1); }
+}
+
+/* Subtle transparent 'Just New Hobby' caption below hero title */
+.made-by-rey {
+  font-size: 11px !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase;
+  opacity: 0.42 !important;
+  margin-top: 6px !important;
+}
+
+/* 2027 Concert Schedule Cards */
+.concert-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.concert-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--accent, #d4a6ff) 26%, rgba(255, 255, 255, 0.1));
+  background: rgba(255, 255, 255, 0.03);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.concert-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent, #d4a6ff);
+}
+
+.concert-date {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent, #d4a6ff);
+}
+
+.concert-info strong {
+  display: block;
+  font-size: 16px;
+  color: #f8f5fb;
+}
+
+.concert-info span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.concert-tour-badge {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #f8f5fb;
+  background: color-mix(in srgb, var(--accent, #d4a6ff) 20%, rgba(255,255,255,0.06));
+}
+
+.concert-empty {
+  grid-column: 1 / -1;
+  padding: 18px 20px;
+  border-radius: 20px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Manual Lyrics Paste Box */
+.lyrics-paste-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lyrics-paste-box textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #0b0b0e;
+  color: #f8f5fb;
+  font-size: 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+@media (max-width: 420px) {
+  .live-clock {
+    font-size: 9.5px;
+    padding: 4px 8px;
+  }
+}
+
+/* === UPDATE: Made By Rey + Just New Hobby + Swipeable Concerts + Social Icons + Contact === */
+.made-by-rey {
+  display: inline-block;
+  margin-top: 10px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase !important;
+  color: rgba(248, 245, 251, 0.78) !important;
+  opacity: 1 !important;
+}
+
+.just-new-hobby {
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(248, 245, 251, 0.34);
+}
+
+/* Swipeable horizontal concert carousel (saves vertical space on mobile) */
+.concert-list {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  gap: 12px !important;
+  padding: 4px 2px 10px !important;
+  scrollbar-width: none;
+}
+
+.concert-list::-webkit-scrollbar {
+  display: none;
+}
+
+.concert-card {
+  flex: 0 0 245px !important;
+  min-width: 245px !important;
+  max-width: 265px !important;
+  scroll-snap-align: start;
+  padding: 14px 16px !important;
+  border-radius: 18px !important;
+}
+
+.concert-empty {
+  flex: 1 1 100%;
+  min-width: 100%;
+}
+
+/* Social media SVG icons */
+.social-pill {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+}
+
+.social-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* Lobby owner Instagram contact bar */
+.lobby-contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.note-inline {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(248, 245, 251, 0.42);
+}
+
+.contact-ig-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #f8f5fb;
+  text-decoration: none;
+  border: 1px solid rgba(225, 48, 108, 0.38);
+  background: linear-gradient(135deg, rgba(131, 58, 180, 0.2), rgba(225, 48, 108, 0.18), rgba(252, 176, 69, 0.14));
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-ig-link:hover {
+  transform: translateY(-1px);
+  border-color: rgba(225, 48, 108, 0.72);
+}
