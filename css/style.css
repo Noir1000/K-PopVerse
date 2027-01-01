@@ -3191,3 +3191,41 @@ body[data-active-group] .soundtrack-artist {
   transform: translateY(-1px);
   border-color: rgba(225, 48, 108, 0.72);
 }
+
+/* === UPDATE: Centered Hero Instagram Pill + Lobby Polish === */
+.hero-ig-link {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 14px auto 4px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #f8f5fb;
+  text-decoration: none;
+  border: 1px solid rgba(225, 48, 108, 0.42);
+  background: linear-gradient(135deg, rgba(131, 58, 180, 0.24), rgba(225, 48, 108, 0.20), rgba(252, 176, 69, 0.14));
+  box-shadow: 0 6px 20px rgba(225, 48, 108, 0.12);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-ig-link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(225, 48, 108, 0.8);
+}
+
+/* Keep clock readable and never shrunk to --:-- */
+.live-clock {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Keep vinyl area clear above floating bottom nav */
+.soundtrack-minimal {
+  padding-bottom: 28px;
+}
