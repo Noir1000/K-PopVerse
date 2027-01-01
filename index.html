@@ -48,9 +48,9 @@
   <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <title>KPOPVERSE ARCHIVE — Your K-Pop Universe</title>
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/responsive.css">
-  <link rel="stylesheet" href="/css/animation.css">
+  <link rel="stylesheet" href="/css/style.css?v=20270101b">
+  <link rel="stylesheet" href="/css/responsive.css?v=20270101b">
+  <link rel="stylesheet" href="/css/animation.css?v=20270101b">
 </head>
 <body>
   <header class="top">
@@ -113,7 +113,7 @@
             <span id="vinylStatus">TAP TO PLAY · DITTO</span>
           </div>
         </div>
-        <audio id="lobbyAudio" src="/assets/audio/ditto.mp3" loop preload="auto" playsinline></audio>
+        <audio id="lobbyAudio" src="/assets/audio/ditto.mp3?v=2" loop preload="auto" playsinline></audio>
       </section>
 
       <section id="directory">
@@ -404,7 +404,7 @@
         <div class="span-2 slot-upload-drop">
           <img id="slotPreviewImg" alt="Preview photocard" hidden />
           <label for="slotPhotoInput" class="btn secondary" style="display:inline-block;cursor:pointer">PILIH FOTO DARI HP / GALERI</label>
-          <input id="slotPhotoInput" type="file" accept="image/*" hidden>
+          <input id="slotPhotoInput" class="sr-file-input" type="file" accept="image/*">
           <small style="display:block;color:var(--muted);margin-top:8px">Otomatis dikompres agar ringan dan cepat dimuat di Android.</small>
         </div>
         <input id="slotName" placeholder="Nama photocard (mis. Chaewon Rudolf)" required>
@@ -539,6 +539,7 @@
           <div class="lyrics-nudge-btns">
             <button class="lyrics-mini-btn" id="lyricsBack5Btn" type="button">-5s</button>
             <button class="lyrics-mini-btn" id="lyricsFwd5Btn" type="button">+5s</button>
+            <button class="lyrics-mini-btn lyrics-save-btn" id="lyricsSaveOffsetBtn" type="button" title="Simpan detik preview saat ini">SIMPAN</button>
           </div>
         </div>
         <div class="lyrics-controls">
@@ -556,15 +557,15 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="/js/supabase.js" defer></script>
-  <script src="/js/groups.js" defer></script>
-  <script src="/js/members.js" defer></script>
-  <script src="/js/collection.js" defer></script>
-  <script src="/js/spotify.js" defer></script>
-  <script src="/js/dashboard.js" defer></script>
-  <script src="/js/navigation.js" defer></script>
-  <script src="/js/comments.js" defer></script>
-  <script src="/js/lyrics.js" defer></script>
-  <script src="/js/app.js" defer></script>
+  <script src="/js/supabase.js?v=20270101b" defer></script>
+  <script src="/js/groups.js?v=20270101b" defer></script>
+  <script src="/js/members.js?v=20270101b" defer></script>
+  <script src="/js/collection.js?v=20270101b" defer></script>
+  <script src="/js/spotify.js?v=20270101b" defer></script>
+  <script src="/js/dashboard.js?v=20270101b" defer></script>
+  <script src="/js/navigation.js?v=20270101b" defer></script>
+  <script src="/js/comments.js?v=20270101b" defer></script>
+  <script src="/js/lyrics.js?v=20270101b" defer></script>
+  <script src="/js/app.js?v=20270101b" defer></script>
 </body>
 </html>
