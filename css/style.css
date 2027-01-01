@@ -3576,3 +3576,33 @@ a,
   border-color: color-mix(in srgb, var(--accent, #d4a6ff) 55%, rgba(255,255,255,0.22)) !important;
   color: var(--accent, #d4a6ff) !important;
 }
+
+/* === UPDATE: Fix Binder Upload Modal z-index + Android File Input === */
+.collection-overlay {
+  z-index: 1100 !important;
+}
+
+.modal-overlay {
+  z-index: 1250 !important;
+}
+
+.lyrics-overlay {
+  z-index: 1400 !important;
+}
+
+.toast {
+  z-index: 2000 !important;
+}
+
+.sr-file-input {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  opacity: 0 !important;
+}
