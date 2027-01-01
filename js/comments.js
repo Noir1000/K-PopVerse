@@ -49,6 +49,8 @@ window.KPOPVERSE_COMMENTS = (function () {
   }
 
   function openComments() {
+    window.KPOPVERSE_NAV && window.KPOPVERSE_NAV.closeAllOverlays && window.KPOPVERSE_NAV.closeAllOverlays('commentsOverlay');
+    window.KPOPVERSE_NAV && window.KPOPVERSE_NAV.setBottomNavActive && window.KPOPVERSE_NAV.setBottomNavActive('comments');
     const overlay = document.getElementById('commentsOverlay');
     if (!overlay) return;
     fillGroupSelect();
@@ -114,11 +116,14 @@ window.KPOPVERSE_COMMENTS = (function () {
     if (form) {
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const name = document.getElementById('commentName').value.trim();
-        const group = document.getElementById('commentGroup').value;
-        const text = document.getElementById('commentText').value.trim();
+        const nameEl = document.getElementById('commentName');
+        const groupEl = document.getElementById('commentGroup');
+        const textEl = document.getElementById('commentText');
+        const name = nameEl ? nameEl.value.trim() : '';
+        const group = groupEl ? groupEl.value : 'Umum';
+        const text = textEl ? textEl.value.trim() : '';
         if (!name || !text) {
-          window.KPOPVERSE_UI.showToast('Isi nama dan komentar terlebih dahulu.');
+          window.KPOPVERSE_UI && window.KPOPVERSE_UI.showToast('Isi nama dan komentar terlebih dahulu.');
           return;
         }
         const list = loadComments();
@@ -132,7 +137,7 @@ window.KPOPVERSE_COMMENTS = (function () {
         saveComments(list);
         form.reset();
         renderComments();
-        window.KPOPVERSE_UI.showToast('Komentar berhasil dikirim!');
+        window.KPOPVERSE_UI && window.KPOPVERSE_UI.showToast('Komentar berhasil dikirim!');
       });
     }
   }

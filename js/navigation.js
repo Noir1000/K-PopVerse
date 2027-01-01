@@ -24,7 +24,27 @@ window.KPOPVERSE_NAV = (function () {
     }, 60);
   }
 
+  function closeAllOverlays(exceptId) {
+    try { if (exceptId !== 'searchOverlay') closeSearch(); } catch (_) {}
+    try { if (exceptId !== 'commentsOverlay' && window.KPOPVERSE_COMMENTS && window.KPOPVERSE_COMMENTS.closeComments) window.KPOPVERSE_COMMENTS.closeComments(); } catch (_) {}
+    try { if (exceptId !== 'lyricsOverlay' && window.KPOPVERSE_LYRICS && window.KPOPVERSE_LYRICS.closeLyrics) window.KPOPVERSE_LYRICS.closeLyrics(); } catch (_) {}
+    try { if (exceptId !== 'albumOverlay' && window.KPOPVERSE_COLLECTION && window.KPOPVERSE_COLLECTION.closeAlbums) window.KPOPVERSE_COLLECTION.closeAlbums(); } catch (_) {}
+    try { if (exceptId !== 'collectionOverlay' && window.KPOPVERSE_COLLECTION && window.KPOPVERSE_COLLECTION.closeCollection) window.KPOPVERSE_COLLECTION.closeCollection(); } catch (_) {}
+    try { if (window.KPOPVERSE_COLLECTION && window.KPOPVERSE_COLLECTION.closeSlotUploadModal) window.KPOPVERSE_COLLECTION.closeSlotUploadModal(); } catch (_) {}
+    try { if (window.KPOPVERSE_COLLECTION && window.KPOPVERSE_COLLECTION.closePcViewer) window.KPOPVERSE_COLLECTION.closePcViewer(); } catch (_) {}
+    try { if (window.KPOPVERSE_MEMBERS_UI && window.KPOPVERSE_MEMBERS_UI.closeMemberDetail) window.KPOPVERSE_MEMBERS_UI.closeMemberDetail(); } catch (_) {}
+    try { if (exceptId !== 'ownerDashboardOverlay' && window.KPOPVERSE_DASHBOARD && window.KPOPVERSE_DASHBOARD.closeDashboard) window.KPOPVERSE_DASHBOARD.closeDashboard(); } catch (_) {}
+    if (!exceptId) {
+      document.querySelectorAll('.modal-overlay.open, .collection-overlay.open, .lyrics-overlay.open').forEach((el) => {
+        el.classList.remove('open');
+        el.setAttribute('aria-hidden', 'true');
+      });
+      document.body.style.overflow = '';
+    }
+  }
+
   function showLobby(pushHash) {
+    closeAllOverlays();
     const lobby = document.getElementById('lobby');
     const groupPage = document.getElementById('groupPage');
     if (groupPage) groupPage.classList.remove('show');
@@ -69,6 +89,7 @@ window.KPOPVERSE_NAV = (function () {
   }
 
   function openGroup(id, pushHash) {
+    closeAllOverlays();
     const g = window.KPOPVERSE_GROUPS.find((x) => x.id === id);
     if (!g) {
       showLobby(false);
@@ -120,6 +141,8 @@ window.KPOPVERSE_NAV = (function () {
   }
 
   function openSearch() {
+    closeAllOverlays('searchOverlay');
+    setBottomNavActive('search');
     const overlay = document.getElementById('searchOverlay');
     const input = document.getElementById('globalSearchInput');
     if (!overlay) return;
@@ -269,5 +292,5 @@ window.KPOPVERSE_NAV = (function () {
     handleHash();
   }
 
-  return { init, openGroup, showLobby, goDirectory, setBottomNavActive, openSearch, closeSearch, getCurrentGroupId };
+  return { init, openGroup, showLobby, goDirectory, setBottomNavActive, closeAllOverlays, openSearch, closeSearch, getCurrentGroupId };
 })();
