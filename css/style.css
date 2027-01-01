@@ -3229,3 +3229,289 @@ body[data-active-group] .soundtrack-artist {
 .soundtrack-minimal {
   padding-bottom: 28px;
 }
+
+/* === UPDATE: Clean Routes, Hide BottomNav in Full Overlays, Luxury Binder Logo, Mecha Frames (Foto 4) & 8-Group Visual Identities === */
+
+/* Prevent vinyl overlay image from stealing tap events */
+.vinyl-cover,
+.vinyl-center-hole {
+  pointer-events: none !important;
+}
+
+.audio-fallback-visible {
+  display: block !important;
+  width: 100%;
+  max-width: 280px;
+  height: 36px;
+  margin-top: 12px;
+  border-radius: 999px;
+}
+
+/* Fix bottom navbar overlapping Binder / Lyrics overlays */
+body.hide-bnav .bottom-nav {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translate(-50%, 28px) !important;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.collection-overlay {
+  z-index: 120 !important;
+  padding-bottom: 48px !important;
+}
+
+.collection-shell {
+  padding-bottom: 72px !important;
+}
+
+/* Featured clickable Binder Logo card */
+.archive-link.binder-featured-card {
+  display: flex !important;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid color-mix(in srgb, var(--accent, #d4a6ff) 48%, rgba(255,255,255,0.16)) !important;
+  background:
+    radial-gradient(circle at 14% 50%, color-mix(in srgb, var(--accent, #d4a6ff) 24%, transparent), transparent 60%),
+    linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)) !important;
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--accent, #d4a6ff) 16%, transparent);
+}
+
+.binder-emblem {
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: var(--accent, #d4a6ff);
+  background: rgba(9, 10, 15, 0.72);
+  border: 1px solid color-mix(in srgb, var(--accent, #d4a6ff) 44%, rgba(255,255,255,0.2));
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--accent, #d4a6ff) 18%, transparent);
+  transition: transform 0.25s ease;
+}
+
+.binder-featured-card:hover .binder-emblem {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+.binder-emblem svg {
+  width: 44px;
+  height: 44px;
+}
+
+.binder-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* === Metallic Mecha/Chrome Photocard Frames (Foto 4: TIER S 80 / SS 90 / SSS 100 / SSS+ 120) === */
+.binder-slot.filled.mecha-card {
+  position: relative;
+  padding: 0 !important;
+  border: none !important;
+  background: #090a0f !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 14px color-mix(in srgb, var(--grp-accent, #cbd5e1) 24%, transparent);
+}
+
+.mecha-art {
+  position: absolute !important;
+  inset: 7px 6px 22px 6px !important;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #14151e;
+}
+
+.mecha-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tcg-mecha-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.tcg-rank-shield {
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  line-height: 0.9;
+  pointer-events: none;
+}
+
+.tcg-tier-kicker {
+  font-size: 5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.tcg-tier-val {
+  font-size: 9px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 0 6px var(--grp-accent, #e2e8f0);
+}
+
+.tcg-tier-val i {
+  font-style: normal;
+  font-size: 7px;
+  color: var(--grp-accent, #e2e8f0);
+}
+
+.tcg-score-badge {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  z-index: 4;
+  font-size: 7.5px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  pointer-events: none;
+  text-shadow: 0 0 6px var(--grp-accent-2, #94a3b8);
+}
+
+.mecha-bottom {
+  position: absolute !important;
+  left: 10px;
+  right: 10px;
+  bottom: 4px;
+  z-index: 4;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 2px 6px !important;
+  border-radius: 999px;
+  background: rgba(9, 10, 15, 0.86) !important;
+  border: 1px solid color-mix(in srgb, var(--grp-accent, #cbd5e1) 42%, transparent);
+  pointer-events: none;
+}
+
+.tcg-group-logo-mini {
+  width: 11px;
+  height: 11px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+.mecha-bottom strong {
+  font-size: 7.5px !important;
+  font-weight: 800;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.binder-slot.filled.mecha-card.tier-sss,
+.binder-slot.filled.mecha-card.tier-sss-plus {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 20px color-mix(in srgb, var(--grp-accent, #e2e8f0) 42%, transparent);
+}
+
+/* === 8-GROUP FULL VISUAL IDENTITY THEMES === */
+/* ILLIT — Pastel pink, pearl white, iridescent silver, dreamcore coquette Y2K (GLLIT) */
+[data-group-theme="illit"] { --grp-accent: #ffc2df; --grp-accent-2: #e5d8ff; }
+body[data-active-group="illit"] {
+  --accent: #ffc2df;
+  --theme-glow: rgba(255, 194, 223, 0.30);
+  background:
+    radial-gradient(circle at 15% 12%, rgba(255, 194, 223, 0.22), transparent 44%),
+    radial-gradient(circle at 86% 24%, rgba(235, 225, 255, 0.20), transparent 46%),
+    radial-gradient(circle at 50% 88%, rgba(255, 240, 248, 0.12), transparent 52%),
+    #120c14 !important;
+}
+
+/* LE SSERAFIM — Fearless obsidian, cobalt ice blue & runway silver */
+[data-group-theme="lesserafim"] { --grp-accent: #60a5fa; --grp-accent-2: #e2e8f0; }
+body[data-active-group="lesserafim"] {
+  --accent: #60a5fa;
+  --theme-glow: rgba(96, 165, 250, 0.28);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(59, 130, 246, 0.22), transparent 44%),
+    radial-gradient(circle at 82% 28%, rgba(226, 232, 240, 0.10), transparent 42%),
+    #07090f !important;
+}
+
+/* NewJeans — Y2K denim blue, sky cyan & warm cream */
+[data-group-theme="newjeans"] { --grp-accent: #7dd3fc; --grp-accent-2: #fef3c7; }
+body[data-active-group="newjeans"] {
+  --accent: #7dd3fc;
+  --theme-glow: rgba(125, 211, 252, 0.28);
+  background:
+    radial-gradient(circle at 16% 14%, rgba(96, 165, 250, 0.24), transparent 46%),
+    radial-gradient(circle at 84% 26%, rgba(254, 243, 199, 0.12), transparent 42%),
+    #08101c !important;
+}
+
+/* BABYMONSTER — Crimson red, jet black & smoked chrome */
+[data-group-theme="babymonster"] { --grp-accent: #f87171; --grp-accent-2: #dc2626; }
+body[data-active-group="babymonster"] {
+  --accent: #f87171;
+  --theme-glow: rgba(239, 68, 68, 0.28);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(220, 38, 38, 0.24), transparent 44%),
+    radial-gradient(circle at 85% 24%, rgba(127, 29, 29, 0.22), transparent 46%),
+    #0c0607 !important;
+}
+
+/* aespa — Cyber metallic silver, aurora cyan & electric violet (KWANGYA) */
+[data-group-theme="aespa"] { --grp-accent: #22d3ee; --grp-accent-2: #c084fc; }
+body[data-active-group="aespa"] {
+  --accent: #22d3ee;
+  --theme-glow: rgba(34, 211, 238, 0.28);
+  background:
+    radial-gradient(circle at 14% 12%, rgba(34, 211, 238, 0.22), transparent 44%),
+    radial-gradient(circle at 86% 24%, rgba(168, 85, 247, 0.24), transparent 46%),
+    #070812 !important;
+}
+
+/* TWICE — Iconic Apricot & Neon Magenta */
+[data-group-theme="twice"] { --grp-accent: #fb923c; --grp-accent-2: #f43f8e; }
+body[data-active-group="twice"] {
+  --accent: #fb923c;
+  --theme-glow: rgba(251, 146, 60, 0.28);
+  background:
+    radial-gradient(circle at 15% 12%, rgba(251, 146, 60, 0.22), transparent 44%),
+    radial-gradient(circle at 84% 26%, rgba(244, 63, 142, 0.22), transparent 46%),
+    #12090e !important;
+}
+
+/* IVE — Royal champagne gold, velvet orchid & pearl ivory */
+[data-group-theme="ive"] { --grp-accent: #fbbf24; --grp-accent-2: #c084fc; }
+body[data-active-group="ive"] {
+  --accent: #fbbf24;
+  --theme-glow: rgba(251, 191, 36, 0.26);
+  background:
+    radial-gradient(circle at 16% 12%, rgba(251, 191, 36, 0.18), transparent 44%),
+    radial-gradient(circle at 84% 24%, rgba(192, 132, 252, 0.22), transparent 46%),
+    #0e0914 !important;
+}
+
+/* ITZY — Electric neon magenta-pink & cyber orchid */
+[data-group-theme="itzy"] { --grp-accent: #f472b6; --grp-accent-2: #a855f7; }
+body[data-active-group="itzy"] {
+  --accent: #f472b6;
+  --theme-glow: rgba(236, 72, 153, 0.28);
+  background:
+    radial-gradient(circle at 15% 12%, rgba(236, 72, 153, 0.24), transparent 44%),
+    radial-gradient(circle at 85% 24%, rgba(168, 85, 247, 0.20), transparent 46%),
+    #110713 !important;
+}
