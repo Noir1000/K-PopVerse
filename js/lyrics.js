@@ -154,6 +154,64 @@ window.KPOPVERSE_LYRICS = (function () {
     return best || results.find((r) => r.syncedLyrics) || results.find((r) => r.plainLyrics) || results[0];
   }
 
+  // Estimasi titik masuk chorus/preview untuk lagu unggulan (bisa disempurnakan dari Supabase nanti)
+  const PREVIEW_START_MAP = {
+    'le sserafim|antifragile': 48,
+    'illit|magnetic': 32,
+    'newjeans|omg': 42,
+    'newjeans|ditto': 26,
+    'babymonster|sheesh': 54,
+    'aespa|drama': 45,
+    'twice|what is love?': 42,
+    'ive|love dive': 40,
+    'itzy|wannabe': 46
+  };
+
+  const OFFSET_STORAGE_KEY = 'kpopverse_preview_offsets_v1';
+  let currentTrackKey = '';
+
+  function readSavedOffsets() {
+    try {
+      const raw = localStorage.getItem(OFFSET_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function makeTrackKey(artistName, trackTitle) {
+    return `${String(artistName || '').trim().toLowerCase()}|${String(trackTitle || '').trim().toLowerCase()}`;
+  }
+
+  function saveCurrentPreviewOffset() {
+    if (!currentTrackKey) {
+      window.KPOPVERSE_UI && window.KPOPVERSE_UI.showToast('Pilih lagu terlebih dahulu.');
+      return;
+    }
+    const sec = Math.max(0, Math.round(elapsedSec));
+    const saved = readSavedOffsets();
+    saved[currentTrackKey] = sec;
+    try {
+      localStorage.setItem(OFFSET_STORAGE_KEY, JSON.stringify(saved));
+    } catch (_) {}
+    previewStartSec = sec;
+    window.KPOPVERSE_UI && window.KPOPVERSE_UI.showToast(`Detik preview disimpan: ${sec}s`);
+    setStatus(`Detik preview tersimpan (${sec}s) untuk lagu ini.`);
+  }
+
+  function lookupPreviewOffset(artistName, trackTitle, parsedLines, durSec) {
+    const key = makeTrackKey(artistName, trackTitle);
+    currentTrackKey = key;
+    const saved = readSavedOffsets();
+    if (Object.prototype.hasOwnProperty.call(saved, key) && Number.isFinite(Number(saved[key]))) {
+      return Math.max(0, Number(saved[key]));
+    }
+    if (Object.prototype.hasOwnProperty.call(PREVIEW_START_MAP, key)) {
+      return PREVIEW_START_MAP[key];
+    }
+    return hasTimestamps ? detectPreviewStart(parsedLines, durSec) : Math.floor(durSec * 0.30);
+  }
+
   function detectPreviewStart(lrcLines, duration) {
     if (!lrcLines.length) return 0;
     const minT = Math.max(20, duration * 0.18);
@@ -196,7 +254,7 @@ window.KPOPVERSE_LYRICS = (function () {
     if (t) t.textContent = (title || 'AUTO LIRIK').toUpperCase();
     if (a) a.textContent = (artist || 'TEMPEL LINK SPOTIFY ATAU PILIH GRUP').toUpperCase();
     if (img) {
-      img.src = cover || './assets/images/groups/newjeans.jpg';
+      img.src = cover || '/assets/images/groups/newjeans.jpg';
       img.alt = title || 'Cover album';
     }
   }
@@ -519,7 +577,7 @@ window.KPOPVERSE_LYRICS = (function () {
         return;
       }
 
-      previewStartSec = hasTimestamps ? detectPreviewStart(lines, totalDurationSec) : Math.floor(totalDurationSec * 0.35);
+      previewStartSec = lookupPreviewOffset(chosen.artistName || artist, chosen.trackName || title, lines, totalDurationSec);
       elapsedSec = previewMode ? previewStartSec : 0;
 
       renderLines();
@@ -576,7 +634,7 @@ window.KPOPVERSE_LYRICS = (function () {
     } else if (!lines.length) {
       const panel = document.getElementById('lyricsInputPanel');
       if (panel) panel.classList.remove('collapsed');
-      setHeader('AUTO LIRIK', 'TEMPEL LINK SPOTIFY ATAU PILIH GRUP', './assets/images/groups/newjeans.jpg');
+      setHeader('AUTO LIRIK', 'TEMPEL LINK SPOTIFY ATAU PILIH GRUP', '/assets/images/groups/newjeans.jpg');
       clearMiniPlayer();
       renderLines();
     }
@@ -657,6 +715,7 @@ window.KPOPVERSE_LYRICS = (function () {
         fetchLyrics(parsed.url || '', parsed.artist, parsed.title, parsed.cover || '', parsed.url || '');
       } catch (_) {}
     });
+    document.getElementById('lyricsSaveOffsetBtn')?.addEventListener('click', saveCurrentPreviewOffset);
     document.getElementById('groupTrackLyricsBtn')?.addEventListener('click', openCurrentGroupLyrics);
   }
 
