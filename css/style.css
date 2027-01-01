@@ -3606,3 +3606,25 @@ a,
   border: 0 !important;
   opacity: 0 !important;
 }
+
+/* === UPDATE: Mobile GPU Performance + Concert Live Link === */
+.hero-orb {
+  filter: blur(36px) !important;
+  will-change: transform;
+}
+
+.card,
+.member-card,
+.concert-card,
+.archive-link {
+  contain: layout style;
+}
+
+.concert-live-link {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--accent, #d4a6ff);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent, #d4a6ff) 55%, transparent);
+}
