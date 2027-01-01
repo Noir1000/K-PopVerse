@@ -2,31 +2,70 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#07070b">
-  <meta name="description" content="KPOPVERSE ARCHIVE — personal K-pop collection archive">
-  <title>KPOPVERSE ARCHIVE — Your K-pop universe</title>
+  <meta name="description" content="KPOPVERSE ARCHIVE oleh Rey — arsip koleksi K-pop pribadi berisi 8 girl group (LE SSERAFIM, ILLIT, NewJeans, BABYMONSTER, aespa, TWICE, IVE, ITZY), 46 member, photocard binder S–SSS+, jadwal konser 2027, dan auto lirik.">
+  <meta name="keywords" content="KPOPVERSE, arsip K-pop, koleksi photocard, LE SSERAFIM, ILLIT, NewJeans, BABYMONSTER, aespa, TWICE, IVE, ITZY, jadwal konser K-pop 2027, lirik K-pop romanisasi, Rey">
+  <meta name="author" content="Rey (@reyvyp)">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://k-popverse.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://k-popverse.vercel.app/">
+  <meta property="og:site_name" content="KPOPVERSE ARCHIVE">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="KPOPVERSE ARCHIVE — Your K-Pop Universe">
+  <meta property="og:description" content="Arsip koleksi K-pop pribadi oleh Rey: 8 girl group, 46 member, photocard binder S–SSS+, jadwal konser 2027, dan auto lirik.">
+  <meta property="og:image" content="https://k-popverse.vercel.app/assets/icons/icon-512.png">
+  <meta property="og:image:alt" content="Logo KPOPVERSE ARCHIVE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KPOPVERSE ARCHIVE — Your K-Pop Universe">
+  <meta name="twitter:description" content="Arsip koleksi K-pop pribadi oleh Rey: 8 grup, 46 member, binder S–SSS+, jadwal konser 2027, dan auto lirik.">
+  <meta name="twitter:image" content="https://k-popverse.vercel.app/assets/icons/icon-512.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "KPOPVERSE ARCHIVE",
+        "alternateName": "KPOPVERSE",
+        "url": "https://k-popverse.vercel.app/",
+        "description": "Arsip koleksi K-pop pribadi oleh Rey: 8 girl group, 46 member, photocard binder S–SSS+, jadwal konser 2027, dan auto lirik.",
+        "inLanguage": "id"
+      },
+      {
+        "@type": "Person",
+        "name": "Rey",
+        "alternateName": "@reyvyp",
+        "url": "https://www.instagram.com/reyvyp/",
+        "sameAs": ["https://www.instagram.com/reyvyp/"]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>KPOPVERSE ARCHIVE — Your K-Pop Universe</title>
   <link rel="stylesheet" href="./css/style.css">
   <link rel="stylesheet" href="./css/responsive.css">
   <link rel="stylesheet" href="./css/animation.css">
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="#lobby" onclick="KPOPVERSE_NAV.showLobby();return false">KPOPVERSE<span>.</span> ARCHIVE</a>
-    <nav class="topnav" aria-label="Navigasi utama">
-      <a class="hide-mobile" href="#lobby" onclick="KPOPVERSE_NAV.showLobby();return false">Lobby</a>
-      <a class="hide-mobile" href="#group/lesserafim" onclick="KPOPVERSE_NAV.openGroup('lesserafim');return false">Featured</a>
-      <button class="nav-icon-btn" id="lyricsOpenBtn" type="button" aria-label="Auto Lirik">LIRIK</button>
-      <button class="nav-icon-btn" id="commentsOpenBtn" type="button" aria-label="Komentar">KOMENTAR</button>
-      <button class="nav-icon-btn" id="searchOpenBtn" type="button" aria-label="Pencarian global">CARI</button>
+    <a class="brand" href="/" onclick="KPOPVERSE_NAV.showLobby();return false">KPOPVERSE<span>.</span> ARCHIVE</a>
+    <div class="header-right">
+      <time class="live-clock" id="liveClock" aria-label="Jam real-time">--:--</time>
       <button class="owner-corner" id="ownerLoginBtn" type="button" aria-controls="ownerDashboardOverlay">OWNER</button>
-    </nav>
-    <span class="pill">PERSONAL COLLECTION / PUBLIC ARCHIVE</span>
+    </div>
   </header>
 
   <main id="lobby" class="page show">
     <div class="wrap">
       <section class="hero">
+        <span class="hero-orb orb-1" aria-hidden="true"></span>
+        <span class="hero-orb orb-2" aria-hidden="true"></span>
         <div class="hero-logo-rotator" id="heroLogoRotator" aria-hidden="true">
           <img class="hero-logo-slide active" src="./assets/icons/logos/lesserafim.svg" alt="">
           <img class="hero-logo-slide" src="./assets/icons/logos/illit.svg" alt="">
@@ -39,8 +78,8 @@
         </div>
         <h1>K-POP, <em>MY WAY.</em></h1>
         <div class="made-by-rey">Made By Rey</div>
-        <p class="intro">Ruang digital pribadi untuk musik yang disukai, profil 46 member dari 8 girl group pilihan, serta arsip album dan photocard binder.</p>
-        <div class="hero-meta"><span>SONGS</span><i></i><span>46 MEMBERS</span><i></i><span>PHOTOCARD BINDER</span></div>
+        <div class="just-new-hobby">Just New Hobby</div>
+        <div class="hero-meta"><span>8 GROUPS</span><i></i><span>46 MEMBERS</span><i></i><span>BINDER S–SSS+</span></div>
         <div class="hero-actions">
           <button class="btn" id="randomBtn" type="button">Kejutkan Saya ↗</button>
           <button class="btn secondary" type="button" onclick="document.getElementById('directory').scrollIntoView({behavior:'smooth'})">Jelajahi grup ↓</button>
@@ -53,28 +92,24 @@
         </div>
       </div>
 
-      <section class="soundtrack" id="soundtrack">
+      <section class="soundtrack soundtrack-minimal" id="soundtrack">
         <div class="soundtrack-copy">
-          <div class="eyebrow">PERSONAL SOUNDTRACK</div>
-          <h2>On repeat.</h2>
-          <p>Satu lagu, satu album, atau satu playlist pilihan pemilik yang sedang diputar di arsip ini. Pengunjung dapat mendengarkan langsung melalui pemutar Spotify resmi.</p>
-          <small class="soundtrack-status-note" id="spotifyMessage" aria-live="polite">Memuat soundtrack pilihan pemilik...</small>
+          <div class="eyebrow">NOW PLAYING</div>
+          <h2>Ditto</h2>
+          <p class="soundtrack-artist">NewJeans</p>
+          <small class="soundtrack-status-note" id="vinylHint" aria-live="polite">Ketuk piringan untuk putar / jeda</small>
         </div>
         <div class="vinyl-stage">
-          <div class="vinyl" id="vinylDisc" aria-hidden="true">
-            <div class="vinyl-label"><span>KPOPVERSE</span><b>♪</b></div>
-          </div>
+          <button class="vinyl vinyl-btn" id="vinylDisc" type="button" aria-label="Putar atau jeda lagu NewJeans Ditto">
+            <img class="vinyl-cover" src="./assets/images/albums/newjeans_omg.jpg" alt="NewJeans Ditto cover">
+            <span class="vinyl-center-hole" aria-hidden="true"></span>
+          </button>
           <div class="vinyl-caption">
-            <span class="vinyl-dot"></span>
-            <span id="vinylStatus">WAITING FOR A TRACK</span>
+            <span class="vinyl-dot" id="vinylDot"></span>
+            <span id="vinylStatus">TAP TO PLAY · DITTO</span>
           </div>
         </div>
-        <div class="spotify-player" id="spotifyPlayer" hidden>
-          <iframe id="spotifyFrame" title="Spotify player" src="" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-          <div class="spotify-actions">
-            <a class="spotify-full-btn" id="spotifyFullLinkBtn" href="https://open.spotify.com/track/0bMoNdAnxNR0OuQbGDovrr" target="_blank" rel="noopener noreferrer" hidden>Buka Full Lagu di Spotify ↗</a>
-          </div>
-        </div>
+        <audio id="lobbyAudio" src="./assets/audio/ditto.mp3" loop preload="metadata"></audio>
       </section>
 
       <section id="directory">
@@ -85,7 +120,7 @@
           </div>
           <div class="count" id="groupCount">08 GROUPS / THE LINEUP</div>
         </div>
-        <div class="directory-kicker">Jelajahi 8 girl group pilihan · 46 member dengan foto resmi terverifikasi</div>
+        <div class="directory-kicker">8 groups · 46 members</div>
         <div class="filters" role="group" aria-label="Filter generasi">
           <button class="filter active" data-filter="all" type="button">Semua</button>
           <button class="filter" data-filter="Gen 3" type="button">Gen 3</button>
@@ -93,7 +128,13 @@
           <button class="filter" data-filter="Gen 5" type="button">Gen 5</button>
         </div>
         <div class="grid" id="groupGrid"></div>
-        <p class="note">Website ini merupakan arsip penggemar independen dan tidak berafiliasi dengan agensi mana pun.</p>
+        <div class="lobby-contact-bar">
+          <span class="note-inline">Independent fan archive</span>
+          <a class="contact-ig-link" href="https://www.instagram.com/reyvyp/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Rey @reyvyp">
+            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+            <span>@reyvyp</span>
+          </a>
+        </div>
       </section>
     </div>
   </main>
@@ -140,6 +181,17 @@
         </div>
       </section>
 
+      <section class="detail-section concert-section" id="concertSection">
+        <div class="detail-section-head">
+          <div>
+            <div class="eyebrow">2027 TOUR &amp; STAGE</div>
+            <h2>Jadwal Konser 2027</h2>
+          </div>
+          <span class="count" id="concertCount">2027 SCHEDULE</span>
+        </div>
+        <div class="concert-list" id="groupConcertList"></div>
+      </section>
+
       <section class="detail-section">
         <div class="detail-section-head">
           <div>
@@ -179,6 +231,29 @@
       </section>
     </div>
   </main>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi bawah">
+    <button class="bnav-item active" data-bnav="lobby" type="button" onclick="KPOPVERSE_NAV.showLobby()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+      <span>Lobby</span>
+    </button>
+    <button class="bnav-item" data-bnav="groups" type="button" onclick="KPOPVERSE_NAV.goDirectory()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>
+      <span>Grup</span>
+    </button>
+    <button class="bnav-item" id="lyricsOpenBtn" data-bnav="lyrics" type="button" aria-label="Auto Lirik">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>
+      <span>Lirik</span>
+    </button>
+    <button class="bnav-item" id="commentsOpenBtn" data-bnav="comments" type="button" aria-label="Komentar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H8l-5 4V6a1 1 0 0 1 1-1z"/></svg>
+      <span>Komen</span>
+    </button>
+    <button class="bnav-item" id="searchOpenBtn" data-bnav="search" type="button" aria-label="Pencarian global">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm9 16l-4.2-4.2"/></svg>
+      <span>Cari</span>
+    </button>
+  </nav>
 
   <footer class="footer">
     <span>KPOPVERSE ARCHIVE</span>
@@ -331,11 +406,11 @@
           <option>Wishlist</option>
           <option>Trade</option>
         </select>
-        <select id="slotFrame" aria-label="Bingkai kartu">
-          <option value="standard">Bingkai: Standard Matte</option>
-          <option value="holo">Bingkai: Holo Rare (Rainbow)</option>
-          <option value="gold">Bingkai: Gold VMAX (Metallic)</option>
-          <option value="prism">Bingkai: Dark Prism (Violet-Cyan)</option>
+        <select id="slotFrame" aria-label="Rarity border kartu">
+          <option value="S">Tier S — Signature Matte</option>
+          <option value="SS">Tier SS — Holo Shimmer</option>
+          <option value="SSS">Tier SSS — Royal Foil</option>
+          <option value="SSS+">Tier SSS+ — Mythic Aura</option>
         </select>
         <select id="slotCondition">
           <option>Mint</option>
@@ -415,6 +490,11 @@
           <option value="">Pilih dari lagu populer / album grup...</option>
         </select>
         <div class="lyrics-status" id="lyricsStatus" aria-live="polite">Tempel link lagu Spotify atau pilih dari daftar grup di atas.</div>
+        <button class="lyrics-mini-btn" id="lyricsPasteToggleBtn" type="button" style="align-self:flex-start">Tempel Lirik Manual</button>
+        <div class="lyrics-paste-box" id="lyricsPasteBox" hidden>
+          <textarea id="lyricsPasteInput" rows="5" placeholder="Tempel lirik lagu di sini (bahasa Korea otomatis jadi abjad Latin + tanda kurung)..."></textarea>
+          <button class="btn" id="lyricsPasteApplyBtn" type="button" style="align-self:flex-start">TAMPILKAN LIRIK</button>
+        </div>
       </div>
 
       <div class="lyrics-scroll-area" id="lyricsScrollArea">
@@ -438,6 +518,17 @@
       <div class="lyrics-bottom">
         <div class="lyrics-progress-track">
           <div class="lyrics-progress-fill" id="lyricsProgressFill"></div>
+        </div>
+        <div class="lyrics-sync-bar">
+          <div class="lyrics-mode-pills">
+            <button class="lyrics-mini-btn" id="lyricsModePreviewBtn" type="button">PREVIEW</button>
+            <button class="lyrics-mini-btn active" id="lyricsModeFullBtn" type="button">FULL</button>
+          </div>
+          <span class="lyrics-time-label" id="lyricsTimeLabel">00:00 / 00:00</span>
+          <div class="lyrics-nudge-btns">
+            <button class="lyrics-mini-btn" id="lyricsBack5Btn" type="button">-5s</button>
+            <button class="lyrics-mini-btn" id="lyricsFwd5Btn" type="button">+5s</button>
+          </div>
         </div>
         <div class="lyrics-controls">
           <button class="lyrics-circle-btn" id="lyricsCloseBtn" type="button" aria-label="Tutup lirik">×</button>
