@@ -69,6 +69,17 @@ window.KPOPVERSE_NAV = (function () {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
+  const OFFICIAL_CONCERT_LINKS = {
+    lesserafim: 'https://weverse.io/lesserafim/notice',
+    illit: 'https://illit-official.jp/schedule',
+    newjeans: 'https://weverse.io/newjeans/notice',
+    babymonster: 'https://ygfamily.com/en/artists/babymonster/concert',
+    aespa: 'https://weverse.io/aespa/notice',
+    twice: 'https://twice.jype.com/',
+    ive: 'https://www.livenation.com/search?q=IVE',
+    itzy: 'https://itzy.jype.com/'
+  };
+
   function renderConcerts2027(g) {
     const box = document.getElementById('groupConcertList');
     const cnt = document.getElementById('concertCount');
@@ -76,7 +87,8 @@ window.KPOPVERSE_NAV = (function () {
     const list = (g && Array.isArray(g.concerts2027)) ? g.concerts2027 : [];
     if (cnt) cnt.textContent = list.length ? (list.length > 1 ? `${list.length} JADWAL · GESER →` : '1 JADWAL 2027') : 'BELUM DIUMUMKAN';
     if (!list.length) {
-      box.innerHTML = `<div class="concert-empty">Belum ada jadwal konser solo 2027 resmi yang diumumkan untuk ${escapeHtml(g.name)} per Januari 2027.</div>`;
+      const liveUrl = OFFICIAL_CONCERT_LINKS[g.id] || '';
+      box.innerHTML = `<div class="concert-empty">Belum ada jadwal konser solo 2027 resmi yang diumumkan untuk ${escapeHtml(g.name)} per Januari 2027.${liveUrl ? ` <a class="concert-live-link" href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer">Cek jadwal resmi ↗</a>` : ''}</div>`;
       return;
     }
     box.innerHTML = list.map((c) => `

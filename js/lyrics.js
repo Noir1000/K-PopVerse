@@ -61,7 +61,7 @@ window.KPOPVERSE_LYRICS = (function () {
       const u = new URL(String(url || '').trim());
       if (u.hostname !== 'open.spotify.com' && u.hostname !== 'play.spotify.com') return null;
       const parts = u.pathname.split('/').filter(Boolean);
-      if (parts[0] === 'intl-id' || parts[0] === 'intl-en') parts.shift();
+      if (parts[0] && /^intl-[a-z]{2}(?:-[a-z]{2})?$/i.test(parts[0])) parts.shift();
       const type = parts[0];
       const id = parts[1];
       if (!['track', 'album', 'playlist', 'episode'].includes(type)) return null;
@@ -435,10 +435,24 @@ window.KPOPVERSE_LYRICS = (function () {
     }
   }
 
+  const KNOWN_SPOTIFY_TRACKS = {
+    'newjeans|ditto': 'https://open.spotify.com/track/3r8RuvgbX9s7ammBn07D3W',
+    'newjeans|omg': 'https://open.spotify.com/track/65FftemJ1DbbZ45DUfHJXE',
+    'le sserafim|antifragile': 'https://open.spotify.com/track/0bMoNdAnxNR0OuQbGDovrr',
+    'illit|magnetic': 'https://open.spotify.com/track/1aKvZDoLGkNMxoRYgkckZG',
+    'babymonster|sheesh': 'https://open.spotify.com/track/1njlnn8ZKHI77Pe9szIONR',
+    'aespa|drama': 'https://open.spotify.com/track/5XWlyfo0kZ8LF7VSyfS4Ew',
+    'twice|what is love?': 'https://open.spotify.com/track/3zhbXKFjUDw40pTYyCgt1Y',
+    'ive|love dive': 'https://open.spotify.com/track/0Q5VnK2DYzRyfqQRJuUtvi',
+    'itzy|wannabe': 'https://open.spotify.com/track/4pspYVQGFHLPEFgQPD1J7e'
+  };
+
   function findGroupSpotifyUrl(artist, title) {
+    const aLow = String(artist || '').trim().toLowerCase();
+    const tLow = String(title || '').trim().toLowerCase();
+    const key = `${aLow}|${tLow}`;
+    if (KNOWN_SPOTIFY_TRACKS[key]) return KNOWN_SPOTIFY_TRACKS[key];
     const groups = window.KPOPVERSE_GROUPS || [];
-    const aLow = String(artist || '').toLowerCase();
-    const tLow = String(title || '').toLowerCase();
     for (const g of groups) {
       if (g.topTrack && g.topTrack.url) {
         if (g.name.toLowerCase() === aLow && g.topTrack.title.toLowerCase() === tLow) {
