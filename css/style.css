@@ -3515,3 +3515,64 @@ body[data-active-group="itzy"] {
     radial-gradient(circle at 85% 24%, rgba(168, 85, 247, 0.20), transparent 46%),
     #110713 !important;
 }
+
+/* === UPDATE: Ultra-Smooth Buttons, Zero Mobile Tap Delay & Page Transitions === */
+html {
+  scroll-behavior: smooth;
+}
+
+button,
+a,
+[role="button"],
+.bnav-item,
+.filter,
+.btn,
+.social-pill,
+.archive-link,
+.binder-slot,
+.concert-card,
+.member-card,
+.card {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.btn:active,
+.bnav-item:active,
+.filter:active,
+.social-pill:active,
+.archive-link:active,
+.binder-slot:active {
+  transform: scale(0.96);
+}
+
+.page.show {
+  animation: kpopPageIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes kpopPageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vinyl-btn:active {
+  transform: scale(0.95);
+}
+
+/* Save calibrated preview timestamp button */
+.lyrics-save-btn {
+  border-color: color-mix(in srgb, var(--accent, #d4a6ff) 55%, rgba(255,255,255,0.22)) !important;
+  color: var(--accent, #d4a6ff) !important;
+}
